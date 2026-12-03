@@ -61,7 +61,7 @@
     <div id="ministro-session-bar" class="hidden bg-emerald-700 text-white text-xs font-bold px-4 py-1.5">
       <div class="max-w-5xl mx-auto flex items-center justify-between">
         <span>👤 Ministro: <strong id="logged-ministro-label"></strong></span>
-        <span class="text-[11px] text-emerald-100">Alterações assinadas no painel</span>
+        <span id="admin-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">ADMIN MASTER</span>
       </div>
     </div>
 
@@ -75,8 +75,8 @@
       <button id="tab-btn-rifas" onclick="switchTab('rifas')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-white/10 text-white hover:bg-white/20 shrink-0 transition">
         🎟️ Rifas
       </button>
-      <button id="tab-btn-painel" onclick="switchTab('painel')" class="hidden px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-500 text-white shrink-0 transition">
-        ⚙️ Painel dos Ministros
+      <button id="tab-btn-painel" onclick="openPainelTab()" class="hidden px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-500 text-white shrink-0 transition">
+        ⚙️ Painel do Ministro
       </button>
     </nav>
   </header>
@@ -85,9 +85,9 @@
 
     <!-- ABA 1: IGREJA & CULTOS -->
     <section id="view-inicio" class="flex flex-col gap-6">
-      <div class="relative overflow-hidden rounded-3xl bg-primaria text-white shadow-lg">
-        <img id="hero-banner-img" src="" alt="" class="hidden w-full h-56 sm:h-72 object-cover opacity-55" />
-        <div class="p-6 sm:p-10 relative z-10">
+      <div id="hero-box" class="relative overflow-hidden rounded-3xl bg-primaria text-white shadow-lg">
+        <img id="hero-banner-img" src="" alt="" class="hidden w-full h-56 sm:h-72 object-cover opacity-50" />
+        <div id="hero-content" class="p-6 sm:p-10 relative z-10 text-left">
           <span class="inline-block px-3 py-1 rounded-full bg-destaque text-white text-[11px] font-black uppercase tracking-wider mb-3">
             Portal da Igreja
           </span>
@@ -95,7 +95,7 @@
           <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200 mt-2 max-w-2xl leading-relaxed">
             Acompanhe nossos cultos, momentos de adoração, escalas do ministério e ações sociais.
           </p>
-          <div class="flex flex-wrap gap-2.5 mt-5">
+          <div id="hero-buttons-wrap" class="flex flex-wrap gap-2.5 mt-5 justify-start">
             <button onclick="switchTab('escala')" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-black shadow active:scale-95">
               Ver Escala da Dança →
             </button>
@@ -111,7 +111,7 @@
           <h3 class="text-lg sm:text-xl font-black text-slate-900">Cultos, Fotos & Vídeos</h3>
           <p class="text-xs text-slate-500">Registros publicados na página principal</p>
         </div>
-        <button id="btn-quick-post-media" onclick="switchTab('painel')" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+        <button id="btn-quick-post-media" onclick="openPainelTab()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
           + Publicar
         </button>
       </div>
@@ -235,17 +235,25 @@
       </div>
     </section>
 
-    <!-- ABA 4: PAINEL DOS MINISTROS -->
+    <!-- ABA 4: PAINEL DO MINISTRO (SÓ APARECE APÓS LOGIN) -->
     <section id="view-painel" class="hidden flex flex-col gap-6">
+      <!-- 1. Publicar Foto ou Vídeo Direto do Armazenamento ou Link -->
       <div class="glass-card border border-slate-200 rounded-3xl p-5 shadow-sm">
         <h3 class="text-base font-black text-slate-900 mb-3">📸 Publicar Foto ou Vídeo do Culto</h3>
         <form onsubmit="publishMedia(event)" class="grid sm:grid-cols-2 gap-3">
-          <select id="media-type" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-            <option value="foto">📷 Foto do Culto (Link de imagem)</option>
+          <select id="media-type" onchange="toggleMediaInputMode()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="foto">📷 Foto do Culto (Arquivo do aparelho ou Link)</option>
             <option value="video">🎬 Vídeo do Culto (Link YouTube ou MP4)</option>
           </select>
           <input id="media-title" type="text" required placeholder="Título (ex: Culto de Domingo)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <input id="media-url" type="url" required placeholder="Link da foto ou vídeo do YouTube..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+
+          <div id="media-file-wrap" class="sm:col-span-2 bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-3">
+            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Escolher foto do armazenamento (celular/computador):</label>
+            <input id="media-file" type="file" accept="image/*" onchange="previewMediaFile(event)" class="w-full text-xs text-slate-600" />
+            <img id="media-file-preview" src="" alt="" class="hidden mt-2 h-28 rounded-xl object-cover" />
+          </div>
+
+          <input id="media-url" type="text" placeholder="Ou cole o link da foto / vídeo do YouTube..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           <input id="media-desc" type="text" placeholder="Legenda ou observação (opcional)..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-black shadow">
             Publicar na Página Principal
@@ -253,25 +261,52 @@
         </form>
       </div>
 
+      <!-- 2. Posição Livre do Nome, Botões e Foto de Fundo -->
       <div class="glass-card border border-slate-200 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-base font-black text-slate-900 mb-3">🎨 Layout & Textos da Igreja</h3>
+        <h3 class="text-base font-black text-slate-900 mb-3">🎨 Posição do Nome, Botões & Foto de Fundo</h3>
         <form onsubmit="saveSiteLayout(event)" class="grid sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Nome da Igreja</label>
             <input id="cfg-church-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           </div>
           <div>
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Onde fica o Nome e o Texto?</label>
+            <select id="cfg-title-align" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="left">Esquerda</option>
+              <option value="center">Centro (Meio)</option>
+              <option value="right">Direita</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Texto de Boas-vindas</label>
             <input id="cfg-church-sub" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           </div>
+
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL da Imagem de Capa</label>
-            <input id="cfg-banner-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Posição dos Botões Principais</label>
+            <select id="cfg-buttons-pos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="left">Esquerda</option>
+              <option value="center">Centro (Meio)</option>
+              <option value="right">Direita</option>
+              <option value="stack-center">Empilhados ao Centro</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Escolher Foto de Fundo do Armazenamento</label>
+            <input id="cfg-bg-file" type="file" accept="image/*" onchange="handleBgUpload(event)" class="w-full text-xs text-slate-600" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL da Imagem de Capa (Banner)</label>
+            <input id="cfg-banner-url" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL do Fundo do Site</label>
-            <input id="cfg-bg-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL do Fundo do Site (ou vazio p/ usar arquivo)</label>
+            <input id="cfg-bg-url" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           </div>
+
           <div>
             <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Cor Principal</label>
             <input id="cfg-color-primary" type="color" value="#0f172a" class="w-full h-10 rounded-xl border border-slate-300 cursor-pointer" />
@@ -280,23 +315,29 @@
             <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Cor de Destaque</label>
             <input id="cfg-color-accent" type="color" value="#d97706" class="w-full h-10 rounded-xl border border-slate-300 cursor-pointer" />
           </div>
+
           <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-slate-900 text-white text-xs font-black shadow">
-            Salvar Layout
+            Salvar Visual para Todos
           </button>
         </form>
       </div>
 
-      <div class="glass-card border border-slate-200 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-base font-black text-slate-900 mb-3">🔐 Acessos Individuais dos Ministros</h3>
+      <!-- 3. Cadastro de Ministros (EXCLUSIVO DO ADMIN) -->
+      <div id="admin-only-ministros" class="hidden glass-card border-2 border-amber-300 rounded-3xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-slate-900">🔐 Cadastrar Novos Ministros (Exclusivo Admin)</h3>
+          <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Só Admin</span>
+        </div>
         <form onsubmit="createMinistroUser(event)" class="grid sm:grid-cols-4 gap-2 mb-4">
-          <input id="new-min-nome" type="text" required placeholder="Nome" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <input id="new-min-user" type="text" required placeholder="Usuário" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+          <input id="new-min-nome" type="text" required placeholder="Nome (ex: Beatriz)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+          <input id="new-min-user" type="text" required placeholder="Usuário (ex: beatriz)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           <input id="new-min-pass" type="text" required placeholder="Senha" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
           <button type="submit" class="py-2.5 rounded-xl bg-blue-600 text-white text-xs font-black">Cadastrar</button>
         </form>
         <div id="ministros-list" class="flex flex-col gap-2"></div>
       </div>
 
+      <!-- 4. Histórico de Alterações (Só Ministros) -->
       <div class="glass-card border border-emerald-200 rounded-3xl p-5 shadow-sm">
         <h3 class="text-base font-black text-emerald-900 mb-1">📋 Quem Fez Cada Alteração (Só Ministros)</h3>
         <p class="text-xs text-slate-500 mb-3">Visitantes não veem este registro.</p>
@@ -353,7 +394,11 @@
       </div>
       <input id="new-rifa-name" type="text" required placeholder="Nome da Rifa / Prêmio" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
       <textarea id="new-rifa-causa" rows="2" required placeholder="Finalidade / Causa nobre" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"></textarea>
-      <input id="new-rifa-foto" type="url" placeholder="Link da foto do prêmio (https://...)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Foto do Prêmio (do aparelho ou link)</label>
+        <input id="new-rifa-foto-file" type="file" accept="image/*" onchange="handlePrizeFile(event)" class="w-full text-xs text-slate-600 mb-1.5" />
+        <input id="new-rifa-foto" type="text" placeholder="Ou link da foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="block text-[11px] font-bold text-slate-500 mb-1">Valor por nº (R$)</label>
@@ -445,6 +490,36 @@
     let ministrosList = [];
     let auditLogs = [];
 
+    let uploadedMediaDataUrl = "";
+    let uploadedBgDataUrl = "";
+    let uploadedPrizeDataUrl = "";
+
+    function isMasterAdmin() {
+      return Boolean(currentMinistro && currentMinistro.usuario === "admin");
+    }
+
+    function fileToCompressedDataUrl(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", async () => {
       const savedSession = localStorage.getItem("igreja_ministro_session");
       if (savedSession) {
@@ -476,10 +551,7 @@
 
     async function logMinistroAction(acao) {
       if (!currentMinistro) return;
-      await sb.from("igreja_logs").insert([{
-        ministro_nome: currentMinistro.nome,
-        acao
-      }]);
+      await sb.from("igreja_logs").insert([{ ministro_nome: currentMinistro.nome, acao }]);
     }
 
     async function refreshAllData(feedback = true) {
@@ -493,16 +565,13 @@
           sb.from("rifas").select("*").order("criado_em", { ascending: false }),
           sb.from("rifa_numeros").select("*")
         ]);
-
         if (cfgRes.error) throw cfgRes.error;
 
         siteConfig = {};
         (cfgRes.data || []).forEach(row => { siteConfig[row.chave] = row.valor; });
         mediaList = medRes.data || [];
-
         escalaMap = {};
         (escRes.data || []).forEach(row => { escalaMap[row.data_iso] = row; });
-
         rifas = rRes.data || [];
         rifaNumeros = nRes.data || [];
 
@@ -539,6 +608,19 @@
       document.getElementById("hero-title").textContent = name;
       document.getElementById("hero-subtitle").textContent = sub;
 
+      const align = siteConfig.title_align || "left";
+      const heroContent = document.getElementById("hero-content");
+      heroContent.classList.remove("text-left", "text-center", "text-right");
+      heroContent.classList.add(align === "center" ? "text-center" : align === "right" ? "text-right" : "text-left");
+
+      const btnPos = siteConfig.buttons_pos || "left";
+      const btnWrap = document.getElementById("hero-buttons-wrap");
+      btnWrap.className = "flex flex-wrap gap-2.5 mt-5 " + (
+        btnPos === "center" ? "justify-center" :
+        btnPos === "right" ? "justify-end" :
+        btnPos === "stack-center" ? "flex-col items-center" : "justify-start"
+      );
+
       const bannerImg = document.getElementById("hero-banner-img");
       if (siteConfig.banner_url) {
         bannerImg.src = siteConfig.banner_url;
@@ -554,14 +636,29 @@
       if (currentMinistro) {
         document.getElementById("cfg-church-name").value = name;
         document.getElementById("cfg-church-sub").value = sub;
+        document.getElementById("cfg-title-align").value = align;
+        document.getElementById("cfg-buttons-pos").value = btnPos;
         document.getElementById("cfg-banner-url").value = siteConfig.banner_url || "";
-        document.getElementById("cfg-bg-url").value = siteConfig.bg_url || "";
+        document.getElementById("cfg-bg-url").value = siteConfig.bg_url?.startsWith("data:") ? "" : (siteConfig.bg_url || "");
         if (siteConfig.color_primary) document.getElementById("cfg-color-primary").value = siteConfig.color_primary;
         if (siteConfig.color_accent) document.getElementById("cfg-color-accent").value = siteConfig.color_accent;
       }
     }
 
+    function openPainelTab() {
+      if (!currentMinistro) {
+        openLoginModal();
+        showToast("Faça login como ministro primeiro.");
+        return;
+      }
+      switchTab("painel");
+    }
+
     function switchTab(tab) {
+      if (tab === "painel" && !currentMinistro) {
+        openLoginModal();
+        return;
+      }
       currentTab = tab;
       ["inicio", "escala", "rifas", "painel"].forEach(t => {
         const view = document.getElementById(`view-${t}`);
@@ -629,10 +726,13 @@
 
     function updateAuthUI() {
       const logged = Boolean(currentMinistro);
+      const master = isMasterAdmin();
       document.getElementById("btn-ministro-login").classList.toggle("hidden", logged);
       document.getElementById("btn-ministro-logout").classList.toggle("hidden", !logged);
       document.getElementById("ministro-session-bar").classList.toggle("hidden", !logged);
       document.getElementById("tab-btn-painel").classList.toggle("hidden", !logged);
+      document.getElementById("admin-badge").classList.toggle("hidden", !master);
+      document.getElementById("admin-only-ministros").classList.toggle("hidden", !master);
       document.getElementById("btn-quick-post-media").classList.toggle("hidden", !logged);
       document.getElementById("th-escala-audit").classList.toggle("hidden", !logged);
       document.getElementById("ministro-escala-editor").classList.toggle("hidden", !logged);
@@ -645,6 +745,34 @@
       if (logged) {
         document.getElementById("logged-ministro-label").textContent = `${currentMinistro.nome} (${currentMinistro.cargo})`;
       }
+    }
+
+    function toggleMediaInputMode() {
+      const tipo = document.getElementById("media-type").value;
+      document.getElementById("media-file-wrap").classList.toggle("hidden", tipo !== "foto");
+    }
+
+    async function previewMediaFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      uploadedMediaDataUrl = await fileToCompressedDataUrl(file, 960, 0.76);
+      const prev = document.getElementById("media-file-preview");
+      prev.src = uploadedMediaDataUrl;
+      prev.classList.remove("hidden");
+    }
+
+    async function handleBgUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      uploadedBgDataUrl = await fileToCompressedDataUrl(file, 1200, 0.72);
+      showToast("Foto de fundo carregada! Clique em Salvar Visual.");
+    }
+
+    async function handlePrizeFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      uploadedPrizeDataUrl = await fileToCompressedDataUrl(file, 800, 0.75);
+      showToast("Foto do prêmio anexada!");
     }
 
     function toYoutubeEmbed(url) {
@@ -697,15 +825,21 @@
       if (!currentMinistro) return;
       const tipo = document.getElementById("media-type").value;
       const titulo = document.getElementById("media-title").value.trim();
-      const url = document.getElementById("media-url").value.trim();
+      const typedUrl = document.getElementById("media-url").value.trim();
+      const url = (tipo === "foto" && uploadedMediaDataUrl) ? uploadedMediaDataUrl : typedUrl;
       const descricao = document.getElementById("media-desc").value.trim();
+
+      if (!url) return showToast("Escolha uma foto ou cole um link.");
 
       const { error } = await sb.from("igreja_midias").insert([{
         tipo, titulo, url, descricao, publicado_por: currentMinistro.nome
       }]);
-      if (error) return showToast("Erro ao publicar.");
+      if (error) return showToast("Erro ao publicar (se a foto for grande, tente outra).");
 
       await logMinistroAction(`Publicou ${tipo}: "${titulo}"`);
+      uploadedMediaDataUrl = "";
+      document.getElementById("media-file").value = "";
+      document.getElementById("media-file-preview").classList.add("hidden");
       document.getElementById("media-title").value = "";
       document.getElementById("media-url").value = "";
       document.getElementById("media-desc").value = "";
@@ -908,6 +1042,8 @@
 
     function openNewRifaModal() {
       if (!currentMinistro) return;
+      uploadedPrizeDataUrl = "";
+      document.getElementById("new-rifa-foto-file").value = "";
       document.getElementById("modal-new-rifa").classList.remove("hidden");
     }
 
@@ -920,7 +1056,7 @@
       if (!currentMinistro) return;
       const titulo = document.getElementById("new-rifa-name").value.trim();
       const causa_nobre = document.getElementById("new-rifa-causa").value.trim();
-      const foto_premio = document.getElementById("new-rifa-foto").value.trim();
+      const foto_premio = uploadedPrizeDataUrl || document.getElementById("new-rifa-foto").value.trim();
       const valor_numero = parseFloat(document.getElementById("new-rifa-price").value);
       const qtd_numeros = Math.min(170, Math.max(1, parseInt(document.getElementById("new-rifa-qty").value, 10) || 50));
 
@@ -930,6 +1066,7 @@
 
       if (error) return showToast("Erro ao criar rifa.");
       activeRifaId = data.id;
+      uploadedPrizeDataUrl = "";
       await logMinistroAction(`Criou a rifa "${titulo}"`);
       closeNewRifaModal();
       await refreshAllData(false);
@@ -1100,31 +1237,39 @@
     async function saveSiteLayout(e) {
       e.preventDefault();
       if (!currentMinistro) return;
+      const bgVal = uploadedBgDataUrl || document.getElementById("cfg-bg-url").value.trim();
+
       const entries = [
         ["church_name", document.getElementById("cfg-church-name").value.trim()],
         ["church_sub", document.getElementById("cfg-church-sub").value.trim()],
+        ["title_align", document.getElementById("cfg-title-align").value],
+        ["buttons_pos", document.getElementById("cfg-buttons-pos").value],
         ["banner_url", document.getElementById("cfg-banner-url").value.trim()],
-        ["bg_url", document.getElementById("cfg-bg-url").value.trim()],
+        ["bg_url", bgVal],
         ["color_primary", document.getElementById("cfg-color-primary").value],
         ["color_accent", document.getElementById("cfg-color-accent").value]
       ];
       await sb.from("igreja_config").upsert(entries.map(([chave, valor]) => ({
         chave, valor, alterado_por: currentMinistro.nome, atualizado_em: new Date().toISOString()
       })));
-      await logMinistroAction("Atualizou o layout/cores da página principal");
+      uploadedBgDataUrl = "";
+      document.getElementById("cfg-bg-file").value = "";
+      await logMinistroAction("Atualizou posição do nome/botões, fundo ou cores do site");
       await refreshAllData(false);
-      showToast("✅ Layout atualizado!");
+      showToast("✅ Layout salvo para todos!");
     }
 
     function renderPainelMinistro() {
-      document.getElementById("ministros-list").innerHTML = ministrosList.map(m => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-          <div>
-            <p class="font-black text-slate-900">${m.nome} <span class="text-slate-400">(@${m.usuario})</span></p>
-            <p class="text-slate-500">Senha: ${m.senha}</p>
-          </div>
-          ${m.usuario !== "admin" ? `<button onclick="deleteMinistro('${m.id}')" class="text-rose-600 font-bold">Remover</button>` : ""}
-        </div>`).join("");
+      if (isMasterAdmin()) {
+        document.getElementById("ministros-list").innerHTML = ministrosList.map(m => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div>
+              <p class="font-black text-slate-900">${m.nome} <span class="text-slate-400">(@${m.usuario})</span></p>
+              <p class="text-slate-500">Senha: ${m.senha}</p>
+            </div>
+            ${m.usuario !== "admin" ? `<button onclick="deleteMinistro('${m.id}')" class="text-rose-600 font-bold">Remover</button>` : ""}
+          </div>`).join("");
+      }
 
       document.getElementById("audit-logs-list").innerHTML = auditLogs.length
         ? auditLogs.map(l => {
@@ -1136,6 +1281,7 @@
 
     async function createMinistroUser(e) {
       e.preventDefault();
+      if (!isMasterAdmin()) return showToast("Apenas o administrador pode cadastrar ministros.");
       const nome = document.getElementById("new-min-nome").value.trim();
       const usuario = document.getElementById("new-min-user").value.trim().toLowerCase();
       const senha = document.getElementById("new-min-pass").value.trim();
@@ -1150,7 +1296,7 @@
     }
 
     async function deleteMinistro(id) {
-      if (!confirm("Remover acesso deste ministro?")) return;
+      if (!isMasterAdmin() || !confirm("Remover acesso deste ministro?")) return;
       await sb.from("igreja_ministros").delete().eq("id", id);
       await refreshAllData(false);
     }
