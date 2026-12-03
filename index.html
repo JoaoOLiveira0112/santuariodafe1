@@ -3,465 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SANTUÁRIO DA FÉ — Portal Oficial</title>
+  <title>SANTUÁRIO DA FÉ — Portal Institucional</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cor-primaria: #0f172a;
-      --cor-destaque: #d97706;
-      --cor-fundo: #f8fafc;
+      --cor-primaria: #0b1120;
+      --cor-destaque: #b45309;
+      --cor-fundo: #f4f4f5;
     }
-    * { -webkit-tap-highlight-color: transparent; }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 0px !important;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--cor-fundo);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      color: #0f172a;
+      color: #18181b;
     }
+    .font-brand { font-family: 'Cinzel', Georgia, serif; }
     .bg-primaria { background-color: var(--cor-primaria); }
     .bg-destaque { background-color: var(--cor-destaque); }
-    .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    .text-destaque { color: var(--cor-destaque); }
+    .border-destaque { border-color: var(--cor-destaque); }
+    .surface-panel {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #d4d4d8;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOAST -->
-  <div id="toast" class="fixed top-4 inset-x-4 mx-auto z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold text-center max-w-sm"></div>
+  <!-- NOTIFICAÇÃO -->
+  <div id="toast" style="display:none;" class="fixed top-4 right-4 z-50 bg-zinc-950 text-white border-l-4 border-amber-500 px-5 py-3.5 shadow-2xl text-xs font-bold uppercase tracking-wider max-w-sm"></div>
 
-  <!-- BARRA SUPERIOR + ABAS -->
-  <header class="sticky top-0 z-30 bg-primaria text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-9 h-9 rounded-xl bg-destaque flex items-center justify-center font-black text-white shrink-0">✝</span>
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="sticky top-0 z-30 bg-primaria text-white border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-10 h-10 border border-amber-500/60 bg-zinc-900 flex items-center justify-center font-brand text-amber-400 text-lg font-bold shrink-0">
+          ✝
+        </div>
         <div class="truncate">
-          <h1 id="nav-church-name" class="text-sm sm:text-base font-black tracking-tight truncate">SANTUÁRIO DA FÉ</h1>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
-            <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="status-text">Conectando ao Supabase...</span>
+          <h1 id="nav-church-name" class="font-brand text-base sm:text-xl font-bold tracking-widest uppercase truncate">
+            SANTUÁRIO DA FÉ
+          </h1>
+          <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-zinc-400 mt-0.5">
+            <span id="status-dot" class="w-1.5 h-1.5 bg-amber-400 inline-block"></span>
+            <span id="status-text">Sincronizando</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-refresh-all" onclick="refreshAllData(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold active:scale-95 transition">
-          🔄 Atualizar
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-refresh-all" onclick="refreshAllData(true)" class="px-3 py-2 border border-zinc-700 hover:border-zinc-500 text-[11px] font-bold uppercase tracking-wider text-zinc-200 transition">
+          Atualizar
         </button>
-        <button id="btn-ministro-login" onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl bg-destaque text-white text-xs font-black shadow active:scale-95 transition">
+        <button id="btn-ministro-login" onclick="openLoginModal()" class="px-4 py-2 bg-destaque hover:opacity-90 text-white text-[11px] font-bold uppercase tracking-wider transition">
           Área do Ministro
         </button>
-        <button id="btn-ministro-logout" onclick="logoutMinistro()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black active:scale-95 transition">
-          Sair
+        <button id="btn-ministro-logout" style="display:none;" onclick="logoutMinistro()" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-[11px] font-bold uppercase tracking-wider transition">
+          Encerrar Sessão
         </button>
       </div>
     </div>
 
-    <div id="ministro-session-bar" class="hidden bg-emerald-700 text-white text-xs font-bold px-4 py-1.5">
-      <div class="max-w-5xl mx-auto flex items-center justify-between">
-        <span>👤 Ministro: <strong id="logged-ministro-label"></strong></span>
-        <span id="admin-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">ADMIN MASTER</span>
+    <!-- FAIXA DE SESSÃO AUTENTICADA -->
+    <div id="ministro-session-bar" style="display:none;" class="bg-zinc-900 border-t border-zinc-800 text-zinc-200 text-[11px] uppercase tracking-wider px-4 sm:px-8 py-2">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <span>Sessão Autenticada: <strong id="logged-ministro-label" class="text-white"></strong></span>
+        <span id="admin-badge" style="display:none;" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] font-bold">Administrador Geral</span>
       </div>
     </div>
 
-    <nav class="max-w-5xl mx-auto px-4 pb-2.5 pt-1 flex gap-1.5 overflow-x-auto">
-      <button id="tab-btn-inicio" onclick="switchTab('inicio')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-white text-slate-900 shrink-0 transition">
-        🏛️ Igreja & Cultos
-      </button>
-      <button id="tab-btn-escala" onclick="switchTab('escala')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-white/10 text-white hover:bg-white/20 shrink-0 transition">
-        💃 Escala da Dança
-      </button>
-      <button id="tab-btn-rifas" onclick="switchTab('rifas')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-white/10 text-white hover:bg-white/20 shrink-0 transition">
-        🎟️ Rifas
-      </button>
-      <button id="tab-btn-painel" onclick="openPainelTab()" class="hidden px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-500 text-white shrink-0 transition">
-        ⚙️ Painel do Ministro
-      </button>
+    <!-- NAVEGAÇÃO PRINCIPAL -->
+    <nav class="bg-zinc-950/70 border-t border-zinc-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 flex overflow-x-auto">
+        <button id="tab-btn-inicio" onclick="switchTab('inicio')" class="px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-amber-500 text-white shrink-0 transition">
+          Institucional & Cultos
+        </button>
+        <button id="tab-btn-escala" onclick="switchTab('escala')" class="px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-zinc-400 hover:text-white shrink-0 transition">
+          Escala Ministerial
+        </button>
+        <button id="tab-btn-rifas" onclick="switchTab('rifas')" class="px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-zinc-400 hover:text-white shrink-0 transition">
+          Ações & Rifas
+        </button>
+        <button id="tab-btn-painel" style="display:none;" onclick="openPainelTab()" class="px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-emerald-400 hover:text-emerald-300 shrink-0 transition">
+          Administração
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main class="flex-1 max-w-5xl mx-auto w-full p-4 sm:p-6 pb-28">
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 pb-28">
 
-    <!-- ABA 1: IGREJA & CULTOS -->
-    <section id="view-inicio" class="flex flex-col gap-6">
-      <div id="hero-box" class="relative overflow-hidden rounded-3xl bg-primaria text-white shadow-lg">
-        <img id="hero-banner-img" src="" alt="" class="hidden w-full h-56 sm:h-72 object-cover opacity-50" />
-        <div id="hero-content" class="p-6 sm:p-10 relative z-10 text-left">
-          <span class="inline-block px-3 py-1 rounded-full bg-destaque text-white text-[11px] font-black uppercase tracking-wider mb-3">
-            Portal da Igreja
-          </span>
-          <h2 id="hero-title" class="text-2xl sm:text-4xl font-black tracking-tight">SANTUÁRIO DA FÉ</h2>
-          <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200 mt-2 max-w-2xl leading-relaxed">
+    <!-- SEÇÃO 1: INSTITUCIONAL & CULTOS -->
+    <section id="view-inicio" class="flex flex-col gap-10">
+      <div id="hero-box" class="relative overflow-hidden bg-primaria text-white border border-zinc-800 shadow-lg">
+        <img id="hero-banner-img" src="" alt="" style="display:none;" class="w-full h-64 sm:h-80 object-cover opacity-40" />
+        <div id="hero-content" class="p-8 sm:p-14 relative z-10 text-left">
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400 mb-3">
+            Portal Oficial
+          </p>
+          <h2 id="hero-title" class="font-brand text-3xl sm:text-5xl font-bold tracking-wider uppercase leading-tight">
+            SANTUÁRIO DA FÉ
+          </h2>
+          <div class="w-16 h-0.5 bg-destaque my-5 inline-block"></div>
+          <p id="hero-subtitle" class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
             Acompanhe nossos cultos, momentos de adoração, escalas do ministério e ações sociais.
           </p>
-          <div id="hero-buttons-wrap" class="flex flex-wrap gap-2.5 mt-5 justify-start">
-            <button onclick="switchTab('escala')" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-black shadow active:scale-95">
-              Ver Escala da Dança →
+          <div id="hero-buttons-wrap" class="flex flex-wrap gap-3 mt-8 justify-start">
+            <button onclick="switchTab('escala')" class="px-6 py-3 bg-white text-zinc-950 text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 transition">
+              Consultar Escala
             </button>
-            <button onclick="switchTab('rifas')" class="px-4 py-2.5 rounded-2xl bg-destaque text-white text-xs font-black shadow active:scale-95">
-              Ver Rifas →
+            <button onclick="switchTab('rifas')" class="px-6 py-3 border border-white/40 hover:border-white text-white text-xs font-bold uppercase tracking-widest transition">
+              Ações & Rifas
             </button>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg sm:text-xl font-black text-slate-900">Cultos, Fotos & Vídeos</h3>
-          <p class="text-xs text-slate-500">Registros publicados na página principal</p>
+      <div>
+        <div class="flex items-end justify-between border-b border-zinc-300 pb-3 mb-6">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Galeria & Registros</p>
+            <h3 class="font-brand text-xl sm:text-2xl font-bold text-zinc-900 uppercase tracking-wide">Cultos, Fotos & Vídeos</h3>
+          </div>
+          <button id="btn-quick-post-media" style="display:none;" onclick="openPainelTab()" class="px-4 py-2 bg-zinc-900 text-white text-[11px] font-bold uppercase tracking-wider">
+            + Nova Publicação
+          </button>
         </div>
-        <button id="btn-quick-post-media" onclick="openPainelTab()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
-          + Publicar
-        </button>
-      </div>
 
-      <div id="media-feed" class="grid sm:grid-cols-2 gap-4"></div>
+        <div id="media-feed" class="grid sm:grid-cols-2 gap-6"></div>
+      </div>
     </section>
 
-    <!-- ABA 2: ESCALA DA DANÇA -->
-    <section id="view-escala" class="hidden flex flex-col gap-5">
-      <div class="glass-card border border-slate-200 rounded-3xl px-4 py-3 flex items-center justify-between shadow-sm">
-        <button onclick="changeMonth(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-black">←</button>
-        <h2 id="month-label" class="text-base sm:text-xl font-black capitalize text-slate-900">Mês / Ano</h2>
-        <button onclick="changeMonth(1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-black">→</button>
+    <!-- SEÇÃO 2: ESCALA MINISTERIAL -->
+    <section id="view-escala" style="display:none;" class="flex flex-col gap-6">
+      <div class="surface-panel px-5 py-4 flex items-center justify-between">
+        <button onclick="changeMonth(-1)" class="px-4 py-2 border border-zinc-300 hover:bg-zinc-100 text-zinc-900 text-xs font-bold uppercase tracking-wider">← Anterior</button>
+        <h2 id="month-label" class="font-brand text-lg sm:text-2xl font-bold uppercase tracking-wider text-zinc-900">Mês / Ano</h2>
+        <button onclick="changeMonth(1)" class="px-4 py-2 border border-zinc-300 hover:bg-zinc-100 text-zinc-900 text-xs font-bold uppercase tracking-wider">Próximo →</button>
       </div>
 
-      <div class="glass-card border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-base font-black text-slate-900">Escala do Ministério da Dança</h3>
-          <span id="escala-count" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">0 datas</span>
+      <div class="surface-panel p-6 sm:p-8">
+        <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-4">
+          <h3 class="font-brand text-base sm:text-lg font-bold uppercase tracking-wide text-zinc-900">Escala do Ministério da Dança</h3>
+          <span id="escala-count" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 bg-zinc-900 text-white">0 datas</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b-2 border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
-                <th class="py-3 pr-3">Data</th>
-                <th class="py-3 px-3">Ministros</th>
-                <th class="py-3 pl-3">Vestes</th>
-                <th id="th-escala-audit" class="hidden py-3 pl-3 text-emerald-700">Alterado por</th>
+              <tr class="border-b-2 border-zinc-900 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
+                <th class="py-3 pr-4">Data</th>
+                <th class="py-3 px-4">Ministros</th>
+                <th class="py-3 pl-4">Vestes</th>
+                <th id="th-escala-audit" style="display:none;" class="py-3 pl-4 text-emerald-800">Registrado por</th>
               </tr>
             </thead>
-            <tbody id="escala-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+            <tbody id="escala-table-body" class="divide-y divide-zinc-200 text-sm"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 shadow-sm">
-        <p class="text-xs font-black uppercase tracking-wider text-amber-800 mb-1">Observação Importante</p>
-        <p class="text-xs sm:text-sm font-extrabold text-slate-800 leading-relaxed uppercase">
+      <div class="bg-zinc-900 text-white border-l-4 border-amber-500 p-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400 mb-1.5">Diretriz Ministerial</p>
+        <p class="text-xs sm:text-sm font-semibold text-zinc-200 leading-relaxed uppercase">
           Estar obrigatoriamente de legging e collant! Chegar com 15 min de antecedência e, na semana que for dançar, tirar um tempo para ouvir os louvores e se conectar com Deus.
         </p>
       </div>
 
-      <div id="ministro-escala-editor" class="hidden glass-card border-2 border-emerald-400 rounded-3xl p-4 sm:p-6 shadow-md">
-        <div class="mb-3">
-          <h3 class="text-base font-black text-emerald-900">Editar Escala (Ministro)</h3>
-          <p class="text-xs text-slate-600">Toque em um dia para definir ministros e vestes.</p>
+      <!-- EDITOR DE ESCALA (EXCLUSIVO MINISTRO LOGADO) -->
+      <div id="ministro-escala-editor" style="display:none;" class="surface-panel border-t-4 border-emerald-700 p-6 sm:p-8">
+        <div class="mb-4">
+          <h3 class="font-brand text-base font-bold uppercase text-zinc-900">Gerenciar Calendário</h3>
+          <p class="text-xs text-zinc-500 mt-0.5">Selecione uma data abaixo para definir ministros e vestes.</p>
         </div>
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold uppercase text-slate-500 mb-2">
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">
           <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
         </div>
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
     </section>
 
-    <!-- ABA 3: RIFAS -->
-    <section id="view-rifas" class="hidden flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="rifas-tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
-        <div id="ministro-rifa-controls" class="hidden flex gap-2">
-          <button onclick="openNewRifaModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
+    <!-- SEÇÃO 3: AÇÕES & RIFAS -->
+    <section id="view-rifas" style="display:none;" class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-300 pb-4">
+        <div id="rifas-tabs" class="flex gap-2 overflow-x-auto"></div>
+        <!-- CONTROLES ADMINISTRATIVOS DA RIFA (OCULTOS PARA VISITANTES) -->
+        <div id="ministro-rifa-controls" style="display:none;" class="flex gap-2">
+          <button onclick="openNewRifaModal()" class="px-4 py-2 bg-zinc-900 text-white text-[11px] font-bold uppercase tracking-wider">
             + Nova Rifa
           </button>
-          <button onclick="openInadimplentesModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold shadow">
-            💰 Financeiro
+          <button onclick="openInadimplentesModal()" class="px-4 py-2 bg-amber-600 text-white text-[11px] font-bold uppercase tracking-wider">
+            Relatório Financeiro
           </button>
         </div>
       </div>
 
-      <div id="active-rifa-panel" class="hidden flex flex-col gap-4">
-        <div class="glass-card border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm">
-          <div class="flex flex-col sm:flex-row gap-4 items-start">
-            <img id="rifa-prize-img" src="" alt="Prêmio" class="hidden w-full sm:w-40 h-40 object-cover rounded-2xl border border-slate-200 shrink-0" />
+      <div id="active-rifa-panel" style="display:none;" class="flex flex-col gap-6">
+        <div class="surface-panel p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row gap-6 items-start">
+            <img id="rifa-prize-img" src="" alt="Prêmio" style="display:none;" class="w-full sm:w-44 h-44 object-cover border border-zinc-300 shrink-0" />
             <div class="flex-1 min-w-0 w-full">
-              <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start justify-between gap-3">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black uppercase">
-                    Ação da Igreja
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">
+                    Campanha Oficial
                   </span>
-                  <h2 id="rifa-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Título da Rifa</h2>
+                  <h2 id="rifa-title" class="font-brand text-2xl sm:text-3xl font-bold uppercase text-zinc-900 mt-1">Título da Rifa</h2>
                 </div>
-                <div id="ministro-rifa-actions" class="hidden flex gap-1.5 shrink-0">
-                  <button id="btn-toggle-multi" onclick="toggleMultiSelectMode()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">
-                    ☑️ Vários
+                <div id="ministro-rifa-actions" style="display:none;" class="flex gap-2 shrink-0">
+                  <button id="btn-toggle-multi" onclick="toggleMultiSelectMode()" class="px-3.5 py-2 border border-zinc-900 text-zinc-900 text-[11px] font-bold uppercase tracking-wider">
+                    Seleção Múltipla
                   </button>
-                  <button onclick="deleteCurrentRifa()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold">
+                  <button onclick="deleteCurrentRifa()" class="px-3.5 py-2 bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider">
                     Excluir
                   </button>
                 </div>
               </div>
 
-              <div class="mt-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                <p class="text-[11px] font-extrabold uppercase text-slate-400">Finalidade / Causa Nobre</p>
-                <p id="rifa-causa-text" class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5"></p>
+              <div class="mt-4 bg-zinc-50 border-l-4 border-zinc-900 p-4">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Finalidade / Causa Nobre</p>
+                <p id="rifa-causa-text" class="text-xs sm:text-sm font-medium text-zinc-800 mt-1"></p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 mt-3 text-xs font-extrabold text-slate-600">
-                <span id="rifa-price-tag" class="px-3 py-1 rounded-xl bg-slate-100">R$ 0,00 / número</span>
-                <span id="rifa-stats-tag" class="px-3 py-1 rounded-xl bg-blue-50 text-blue-700">0 livres</span>
-                <span id="rifa-audit-tag" class="hidden px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700"></span>
+              <div class="flex flex-wrap items-center gap-3 mt-4 text-xs font-bold uppercase tracking-wider">
+                <span id="rifa-price-tag" class="px-3 py-1.5 bg-zinc-900 text-white">R$ 0,00 / número</span>
+                <span id="rifa-stats-tag" class="px-3 py-1.5 border border-zinc-300 text-zinc-800">0 livres</span>
+                <span id="rifa-audit-tag" style="display:none;" class="px-3 py-1.5 bg-emerald-50 border border-emerald-300 text-emerald-900"></span>
               </div>
             </div>
           </div>
 
-          <div id="legend-visitor" class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100 text-center text-xs font-extrabold">
-            <div class="bg-blue-600 text-white py-2 rounded-xl">Azul: Disponível</div>
-            <div class="bg-slate-400 text-white py-2 rounded-xl">Cinza: Já Escolhido</div>
+          <!-- LEGENDA VISITANTE -->
+          <div id="legend-visitor" class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-zinc-200 text-center text-[11px] font-bold uppercase tracking-widest">
+            <div class="bg-blue-700 text-white py-2.5">Disponível</div>
+            <div class="bg-zinc-400 text-white py-2.5">Indisponível</div>
           </div>
 
-          <div id="legend-ministro" class="hidden grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center text-xs font-extrabold">
-            <div class="bg-blue-600 text-white py-1.5 rounded-xl">Azul: Livre</div>
-            <div class="bg-amber-500 text-white py-1.5 rounded-xl">Laranja: Não Pago</div>
-            <div class="bg-emerald-600 text-white py-1.5 rounded-xl">Verde: Pago</div>
+          <!-- LEGENDA MINISTRO -->
+          <div id="legend-ministro" style="display:none;" class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-zinc-200 text-center text-[11px] font-bold uppercase tracking-widest">
+            <div class="bg-blue-700 text-white py-2">Livre</div>
+            <div class="bg-amber-600 text-white py-2">Pendente</div>
+            <div class="bg-emerald-700 text-white py-2">Pago</div>
           </div>
         </div>
 
         <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
       </div>
 
-      <div id="empty-rifas" class="hidden glass-card rounded-3xl p-8 text-center border border-slate-200">
-        <p class="text-slate-600 font-bold">Nenhuma rifa cadastrada ainda.</p>
+      <div id="empty-rifas" style="display:none;" class="surface-panel p-12 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-zinc-500">Nenhuma campanha ativa no momento.</p>
       </div>
     </section>
 
-    <!-- ABA 4: PAINEL DO MINISTRO (SÓ APARECE APÓS LOGIN) -->
-    <section id="view-painel" class="hidden flex flex-col gap-6">
-      <!-- 1. Publicar Foto ou Vídeo Direto do Armazenamento ou Link -->
-      <div class="glass-card border border-slate-200 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-base font-black text-slate-900 mb-3">📸 Publicar Foto ou Vídeo do Culto</h3>
-        <form onsubmit="publishMedia(event)" class="grid sm:grid-cols-2 gap-3">
-          <select id="media-type" onchange="toggleMediaInputMode()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-            <option value="foto">📷 Foto do Culto (Arquivo do aparelho ou Link)</option>
-            <option value="video">🎬 Vídeo do Culto (Link YouTube ou MP4)</option>
+    <!-- SEÇÃO 4: PAINEL ADMINISTRATIVO (EXCLUSIVO APÓS LOGIN) -->
+    <section id="view-painel" style="display:none;" class="flex flex-col gap-8">
+      <!-- 1. Publicar Foto ou Vídeo -->
+      <div class="surface-panel p-6 sm:p-8">
+        <h3 class="font-brand text-lg font-bold uppercase text-zinc-900 border-b border-zinc-200 pb-3 mb-5">Publicar Foto ou Vídeo do Culto</h3>
+        <form onsubmit="publishMedia(event)" class="grid sm:grid-cols-2 gap-4">
+          <select id="media-type" onchange="toggleMediaInputMode()" class="px-4 py-3 border border-zinc-300 text-xs font-bold uppercase bg-white">
+            <option value="foto">Fotografia (Armazenamento ou Link)</option>
+            <option value="video">Vídeo (YouTube ou MP4)</option>
           </select>
-          <input id="media-title" type="text" required placeholder="Título (ex: Culto de Domingo)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+          <input id="media-title" type="text" required placeholder="Título da publicação" class="px-4 py-3 border border-zinc-300 text-xs font-semibold" />
 
-          <div id="media-file-wrap" class="sm:col-span-2 bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-3">
-            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Escolher foto do armazenamento (celular/computador):</label>
-            <input id="media-file" type="file" accept="image/*" onchange="previewMediaFile(event)" class="w-full text-xs text-slate-600" />
-            <img id="media-file-preview" src="" alt="" class="hidden mt-2 h-28 rounded-xl object-cover" />
+          <div id="media-file-wrap" class="sm:col-span-2 bg-zinc-50 border border-dashed border-zinc-400 p-4">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">Carregar foto do armazenamento:</label>
+            <input id="media-file" type="file" accept="image/*" onchange="previewMediaFile(event)" class="w-full text-xs text-zinc-600" />
+            <img id="media-file-preview" src="" alt="" style="display:none;" class="mt-3 h-32 object-cover border border-zinc-300" />
           </div>
 
-          <input id="media-url" type="text" placeholder="Ou cole o link da foto / vídeo do YouTube..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <input id="media-desc" type="text" placeholder="Legenda ou observação (opcional)..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-black shadow">
-            Publicar na Página Principal
+          <input id="media-url" type="text" placeholder="Ou insira a URL da imagem / vídeo..." class="sm:col-span-2 px-4 py-3 border border-zinc-300 text-xs font-semibold" />
+          <input id="media-desc" type="text" placeholder="Descrição ou legenda..." class="sm:col-span-2 px-4 py-3 border border-zinc-300 text-xs font-semibold" />
+          <button type="submit" class="sm:col-span-2 py-3.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-widest">
+            Publicar no Portal
           </button>
         </form>
       </div>
 
-      <!-- 2. Posição Livre do Nome, Botões e Foto de Fundo -->
-      <div class="glass-card border border-slate-200 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-base font-black text-slate-900 mb-3">🎨 Posição do Nome, Botões & Foto de Fundo</h3>
-        <form onsubmit="saveSiteLayout(event)" class="grid sm:grid-cols-2 gap-3">
+      <!-- 2. Personalização Institucional -->
+      <div class="surface-panel p-6 sm:p-8">
+        <h3 class="font-brand text-lg font-bold uppercase text-zinc-900 border-b border-zinc-200 pb-3 mb-5">Identidade Visual, Posição & Fundo</h3>
+        <form onsubmit="saveSiteLayout(event)" class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Nome da Igreja</label>
-            <input id="cfg-church-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Nome da Igreja</label>
+            <input id="cfg-church-name" type="text" class="w-full px-4 py-3 border border-zinc-300 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Onde fica o Nome e o Texto?</label>
-            <select id="cfg-title-align" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Alinhamento do Nome & Texto</label>
+            <select id="cfg-title-align" class="w-full px-4 py-3 border border-zinc-300 text-xs font-bold uppercase bg-white">
               <option value="left">Esquerda</option>
-              <option value="center">Centro (Meio)</option>
+              <option value="center">Centro</option>
               <option value="right">Direita</option>
             </select>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Texto de Boas-vindas</label>
-            <input id="cfg-church-sub" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Texto Institucional</label>
+            <input id="cfg-church-sub" type="text" class="w-full px-4 py-3 border border-zinc-300 text-xs font-semibold" />
           </div>
 
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Posição dos Botões Principais</label>
-            <select id="cfg-buttons-pos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Posição dos Botões Principais</label>
+            <select id="cfg-buttons-pos" class="w-full px-4 py-3 border border-zinc-300 text-xs font-bold uppercase bg-white">
               <option value="left">Esquerda</option>
-              <option value="center">Centro (Meio)</option>
+              <option value="center">Centro</option>
               <option value="right">Direita</option>
               <option value="stack-center">Empilhados ao Centro</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Escolher Foto de Fundo do Armazenamento</label>
-            <input id="cfg-bg-file" type="file" accept="image/*" onchange="handleBgUpload(event)" class="w-full text-xs text-slate-600" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Foto de Fundo do Site (Arquivo)</label>
+            <input id="cfg-bg-file" type="file" accept="image/*" onchange="handleBgUpload(event)" class="w-full text-xs text-zinc-600 py-2" />
           </div>
 
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL da Imagem de Capa (Banner)</label>
-            <input id="cfg-banner-url" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">URL da Imagem de Capa (Banner)</label>
+            <input id="cfg-banner-url" type="text" placeholder="https://..." class="w-full px-4 py-3 border border-zinc-300 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">URL do Fundo do Site (ou vazio p/ usar arquivo)</label>
-            <input id="cfg-bg-url" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">URL do Fundo do Site</label>
+            <input id="cfg-bg-url" type="text" placeholder="https://..." class="w-full px-4 py-3 border border-zinc-300 text-xs font-semibold" />
           </div>
 
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Cor Principal</label>
-            <input id="cfg-color-primary" type="color" value="#0f172a" class="w-full h-10 rounded-xl border border-slate-300 cursor-pointer" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Cor Primária</label>
+            <input id="cfg-color-primary" type="color" value="#0b1120" class="w-full h-11 border border-zinc-300 cursor-pointer" />
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Cor de Destaque</label>
-            <input id="cfg-color-accent" type="color" value="#d97706" class="w-full h-10 rounded-xl border border-slate-300 cursor-pointer" />
+            <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1.5">Cor de Destaque</label>
+            <input id="cfg-color-accent" type="color" value="#b45309" class="w-full h-11 border border-zinc-300 cursor-pointer" />
           </div>
 
-          <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-slate-900 text-white text-xs font-black shadow">
-            Salvar Visual para Todos
+          <button type="submit" class="sm:col-span-2 py-3.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-widest">
+            Aplicar Identidade Visual
           </button>
         </form>
       </div>
 
-      <!-- 3. Cadastro de Ministros (EXCLUSIVO DO ADMIN) -->
-      <div id="admin-only-ministros" class="hidden glass-card border-2 border-amber-300 rounded-3xl p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-black text-slate-900">🔐 Cadastrar Novos Ministros (Exclusivo Admin)</h3>
-          <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Só Admin</span>
+      <!-- 3. Cadastro de Ministros (EXCLUSIVO ADMIN) -->
+      <div id="admin-only-ministros" style="display:none;" class="surface-panel border-t-4 border-amber-600 p-6 sm:p-8">
+        <div class="flex items-center justify-between border-b border-zinc-200 pb-3 mb-5">
+          <h3 class="font-brand text-lg font-bold uppercase text-zinc-900">Credenciais de Ministros</h3>
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-amber-600 text-white">Exclusivo Admin</span>
         </div>
-        <form onsubmit="createMinistroUser(event)" class="grid sm:grid-cols-4 gap-2 mb-4">
-          <input id="new-min-nome" type="text" required placeholder="Nome (ex: Beatriz)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <input id="new-min-user" type="text" required placeholder="Usuário (ex: beatriz)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <input id="new-min-pass" type="text" required placeholder="Senha" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-          <button type="submit" class="py-2.5 rounded-xl bg-blue-600 text-white text-xs font-black">Cadastrar</button>
+        <form onsubmit="createMinistroUser(event)" class="grid sm:grid-cols-4 gap-3 mb-5">
+          <input id="new-min-nome" type="text" required placeholder="Nome completo" class="px-3.5 py-2.5 border border-zinc-300 text-xs font-semibold" />
+          <input id="new-min-user" type="text" required placeholder="Usuário" class="px-3.5 py-2.5 border border-zinc-300 text-xs font-semibold" />
+          <input id="new-min-pass" type="text" required placeholder="Senha" class="px-3.5 py-2.5 border border-zinc-300 text-xs font-semibold" />
+          <button type="submit" class="py-2.5 bg-zinc-900 text-white text-xs font-bold uppercase tracking-wider">Cadastrar</button>
         </form>
         <div id="ministros-list" class="flex flex-col gap-2"></div>
       </div>
 
-      <!-- 4. Histórico de Alterações (Só Ministros) -->
-      <div class="glass-card border border-emerald-200 rounded-3xl p-5 shadow-sm">
-        <h3 class="text-base font-black text-emerald-900 mb-1">📋 Quem Fez Cada Alteração (Só Ministros)</h3>
-        <p class="text-xs text-slate-500 mb-3">Visitantes não veem este registro.</p>
+      <!-- 4. Auditoria -->
+      <div class="surface-panel p-6 sm:p-8">
+        <h3 class="font-brand text-lg font-bold uppercase text-zinc-900 border-b border-zinc-200 pb-3 mb-4">Registro de Auditoria</h3>
         <div id="audit-logs-list" class="flex flex-col gap-2 max-h-64 overflow-y-auto"></div>
       </div>
     </section>
   </main>
 
   <!-- BARRA SELEÇÃO MÚLTIPLA -->
-  <div id="multi-action-bar" class="hidden fixed bottom-4 inset-x-4 mx-auto z-40 max-w-md bg-slate-900 text-white p-4 rounded-3xl shadow-2xl flex flex-col gap-2.5">
-    <div class="flex justify-between items-center text-xs font-black">
+  <div id="multi-action-bar" style="display:none;" class="fixed bottom-4 inset-x-4 mx-auto z-40 max-w-md bg-zinc-950 text-white border border-zinc-700 p-4 shadow-2xl flex flex-col gap-3">
+    <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wider">
       <span id="multi-bar-count">0 números</span>
-      <span id="multi-bar-total" class="text-emerald-400">Total: R$ 0,00</span>
+      <span id="multi-bar-total" class="text-amber-400">Total: R$ 0,00</span>
     </div>
     <div class="grid grid-cols-2 gap-2">
-      <button onclick="toggleMultiSelectMode()" class="py-2.5 rounded-xl bg-slate-800 text-xs font-bold">Cancelar</button>
-      <button onclick="openMultiModal()" class="py-2.5 rounded-xl bg-indigo-500 text-xs font-black">Confirmar →</button>
+      <button onclick="toggleMultiSelectMode()" class="py-2.5 bg-zinc-800 text-xs font-bold uppercase">Cancelar</button>
+      <button onclick="openMultiModal()" class="py-2.5 bg-amber-600 text-xs font-bold uppercase">Confirmar</button>
     </div>
   </div>
 
-  <!-- MODAIS -->
-  <div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <form onsubmit="submitMinistroLogin(event)" class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">Acesso do Ministro</h3>
-        <button type="button" onclick="closeLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+  <!-- MODAL LOGIN -->
+  <div id="modal-login" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <form onsubmit="submitMinistroLogin(event)" class="bg-white w-full max-w-sm border border-zinc-300 p-7 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 class="font-brand text-base font-bold uppercase text-zinc-900">Acesso Restrito</h3>
+        <button type="button" onclick="closeLoginModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
       </div>
-      <input id="login-user" type="text" required placeholder="Usuário (ex: admin)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
-      <input id="login-pass" type="password" required placeholder="Senha" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
-      <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-black">Entrar</button>
-    </form>
-  </div>
-
-  <div id="modal-escala-day" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <form onsubmit="saveEscalaDay(event)" class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 id="escala-modal-title" class="text-base font-black text-slate-900">Escalar Dia</h3>
-        <button type="button" onclick="closeEscalaModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
-      </div>
-      <input id="inp-escala-ministros" type="text" placeholder="Ministros (ex: Ana, Lucas)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
-      <input id="inp-escala-vestes" type="text" placeholder="Vestes (ex: Túnica branca)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
-      <div class="flex justify-between pt-2">
-        <button type="button" onclick="deleteEscalaDay()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Remover</button>
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">Salvar</button>
-      </div>
-    </form>
-  </div>
-
-  <div id="modal-new-rifa" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <form onsubmit="submitNewRifa(event)" class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">Criar Nova Rifa</h3>
-        <button type="button" onclick="closeNewRifaModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
-      </div>
-      <input id="new-rifa-name" type="text" required placeholder="Nome da Rifa / Prêmio" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
-      <textarea id="new-rifa-causa" rows="2" required placeholder="Finalidade / Causa nobre" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"></textarea>
       <div>
-        <label class="block text-[11px] font-bold text-slate-500 mb-1">Foto do Prêmio (do aparelho ou link)</label>
-        <input id="new-rifa-foto-file" type="file" accept="image/*" onchange="handlePrizeFile(event)" class="w-full text-xs text-slate-600 mb-1.5" />
-        <input id="new-rifa-foto" type="text" placeholder="Ou link da foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1">Usuário</label>
+        <input id="login-user" type="text" required placeholder="admin" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Valor por nº (R$)</label>
-          <input id="new-rifa-price" type="number" step="0.01" min="0.50" value="10.00" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Qtd. Números (máx 170)</label>
-          <input id="new-rifa-qty" type="number" min="1" max="170" value="50" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-        </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-1">Senha</label>
+        <input id="login-pass" type="password" required placeholder="••••" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
       </div>
-      <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 text-white text-xs font-black shadow">Criar Rifa</button>
+      <p id="login-error-detail" style="display:none;" class="text-xs font-bold text-red-700 bg-red-50 border border-red-200 p-2.5"></p>
+      <button type="submit" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-widest">Autenticar</button>
     </form>
   </div>
 
-  <div id="modal-num" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span id="m-num-badge" class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-black text-xl flex items-center justify-center">01</span>
+  <!-- MODAL ESCALA -->
+  <div id="modal-escala-day" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <form onsubmit="saveEscalaDay(event)" class="bg-white w-full max-w-md border border-zinc-300 p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 id="escala-modal-title" class="font-brand text-base font-bold uppercase text-zinc-900">Escalar Data</h3>
+        <button type="button" onclick="closeEscalaModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
+      </div>
+      <input id="inp-escala-ministros" type="text" placeholder="Ministros escalados" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
+      <input id="inp-escala-vestes" type="text" placeholder="Vestes definidas" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
+      <div class="flex justify-between pt-2">
+        <button type="button" onclick="deleteEscalaDay()" class="px-4 py-2.5 border border-red-600 text-red-600 text-xs font-bold uppercase">Remover</button>
+        <button type="submit" class="px-6 py-2.5 bg-zinc-900 text-white text-xs font-bold uppercase">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL NOVA RIFA -->
+  <div id="modal-new-rifa" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <form onsubmit="submitNewRifa(event)" class="bg-white w-full max-w-md border border-zinc-300 p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 class="font-brand text-base font-bold uppercase text-zinc-900">Nova Campanha / Rifa</h3>
+        <button type="button" onclick="closeNewRifaModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
+      </div>
+      <input id="new-rifa-name" type="text" required placeholder="Título da Rifa / Prêmio" class="px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
+      <textarea id="new-rifa-causa" rows="2" required placeholder="Finalidade / Causa nobre" class="px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold"></textarea>
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">Imagem do Prêmio</label>
+        <input id="new-rifa-foto-file" type="file" accept="image/*" onchange="handlePrizeFile(event)" class="w-full text-xs text-zinc-600 mb-1.5" />
+        <input id="new-rifa-foto" type="text" placeholder="Ou URL da imagem" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Valor Unitário (R$)</label>
+          <input id="new-rifa-price" type="number" step="0.01" min="0.50" value="10.00" required class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Total Números (máx 170)</label>
+          <input id="new-rifa-qty" type="number" min="1" max="170" value="50" required class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-bold" />
+        </div>
+      </div>
+      <button type="submit" class="w-full py-3 bg-zinc-900 text-white text-xs font-bold uppercase tracking-widest">Criar Campanha</button>
+    </form>
+  </div>
+
+  <!-- MODAL NÚMERO RIFA -->
+  <div id="modal-num" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm border border-zinc-300 p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span id="m-num-badge" class="w-11 h-11 bg-zinc-900 text-white font-bold text-lg flex items-center justify-center">01</span>
           <div>
-            <h3 id="m-num-status" class="text-sm font-black text-slate-900">Número Livre</h3>
-            <p id="m-num-audit" class="text-[11px] text-emerald-700 font-bold"></p>
+            <h3 id="m-num-status" class="text-xs font-bold uppercase text-zinc-900">Disponível</h3>
+            <p id="m-num-audit" class="text-[11px] text-emerald-800 font-semibold"></p>
           </div>
         </div>
-        <button onclick="closeNumModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        <button onclick="closeNumModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
       </div>
-      <input id="m-buyer-input" type="text" placeholder="Nome de quem comprou..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <input id="m-buyer-input" type="text" placeholder="Nome completo do participante" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="saveNumber(false)" class="py-3 rounded-xl bg-amber-500 text-white text-xs font-black">🟠 Não Pagou</button>
-        <button onclick="saveNumber(true)" class="py-3 rounded-xl bg-emerald-600 text-white text-xs font-black">🟢 Já Pagou</button>
+        <button onclick="saveNumber(false)" class="py-3 bg-amber-600 text-white text-xs font-bold uppercase">Pendente</button>
+        <button onclick="saveNumber(true)" class="py-3 bg-emerald-700 text-white text-xs font-bold uppercase">Pago</button>
       </div>
-      <button id="m-btn-free" onclick="clearNumber()" class="hidden py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Liberar Número</button>
+      <button id="m-btn-free" style="display:none;" onclick="clearNumber()" class="py-2.5 border border-red-600 text-red-600 text-xs font-bold uppercase">Liberar Número</button>
     </div>
   </div>
 
-  <div id="modal-multi" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 id="mm-title" class="text-base font-black text-slate-900">0 Selecionados</h3>
-        <button onclick="closeMultiModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+  <!-- MODAL MÚLTIPLOS NÚMEROS -->
+  <div id="modal-multi" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm border border-zinc-300 p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 id="mm-title" class="text-xs font-bold uppercase text-zinc-900">0 Selecionados</h3>
+        <button onclick="closeMultiModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
       </div>
-      <input id="mm-buyer-input" type="text" placeholder="Nome do comprador..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <input id="mm-buyer-input" type="text" placeholder="Nome do participante" class="w-full px-3.5 py-2.5 border border-zinc-300 text-sm font-semibold" />
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="saveMultiNumbers(false)" class="py-3 rounded-xl bg-amber-500 text-white text-xs font-black">🟠 Não Pagou</button>
-        <button onclick="saveMultiNumbers(true)" class="py-3 rounded-xl bg-emerald-600 text-white text-xs font-black">🟢 Já Pagou</button>
+        <button onclick="saveMultiNumbers(false)" class="py-3 bg-amber-600 text-white text-xs font-bold uppercase">Pendente</button>
+        <button onclick="saveMultiNumbers(true)" class="py-3 bg-emerald-700 text-white text-xs font-bold uppercase">Pago</button>
       </div>
     </div>
   </div>
 
-  <div id="modal-financeiro" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">Financeiro da Rifa</h3>
-        <button onclick="closeInadimplentesModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+  <!-- MODAL FINANCEIRO -->
+  <div id="modal-financeiro" style="display:none;" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md border border-zinc-300 p-6 shadow-2xl max-h-[85vh] flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 class="font-brand text-base font-bold uppercase text-zinc-900">Relatório Financeiro</h3>
+        <button onclick="closeInadimplentesModal()" class="w-8 h-8 border border-zinc-300 text-zinc-700 font-bold">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-emerald-600 text-white p-3 rounded-2xl">
-          <p class="text-[11px] font-bold">Arrecadado</p>
-          <p id="fin-arrecadado" class="text-lg font-black">R$ 0,00</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-emerald-800 text-white p-4">
+          <p class="text-[10px] font-bold uppercase tracking-widest">Arrecadado</p>
+          <p id="fin-arrecadado" class="text-lg font-bold mt-1">R$ 0,00</p>
         </div>
-        <div class="bg-amber-500 text-white p-3 rounded-2xl">
-          <p class="text-[11px] font-bold">Falta Receber</p>
-          <p id="fin-pendente" class="text-lg font-black">R$ 0,00</p>
+        <div class="bg-amber-700 text-white p-4">
+          <p class="text-[10px] font-bold uppercase tracking-widest">Pendente</p>
+          <p id="fin-pendente" class="text-lg font-bold mt-1">R$ 0,00</p>
         </div>
       </div>
       <div id="fin-list" class="flex-1 overflow-y-auto flex flex-col gap-2"></div>
@@ -494,8 +534,17 @@
     let uploadedBgDataUrl = "";
     let uploadedPrizeDataUrl = "";
 
+    function showEl(id, visible, displayType = "block") {
+      const el = document.getElementById(id);
+      if (el) el.style.display = visible ? displayType : "none";
+    }
+
+    function isAuthenticated() {
+      return Boolean(currentMinistro && currentMinistro.id && currentMinistro.usuario);
+    }
+
     function isMasterAdmin() {
-      return Boolean(currentMinistro && currentMinistro.usuario === "admin");
+      return Boolean(isAuthenticated() && currentMinistro.usuario === "admin");
     }
 
     function fileToCompressedDataUrl(file, maxWidth = 1000, quality = 0.78) {
@@ -523,7 +572,12 @@
     window.addEventListener("DOMContentLoaded", async () => {
       const savedSession = localStorage.getItem("igreja_ministro_session");
       if (savedSession) {
-        try { currentMinistro = JSON.parse(savedSession); } catch (_) {}
+        try {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.id && parsed.usuario) currentMinistro = parsed;
+        } catch (_) {
+          localStorage.removeItem("igreja_ministro_session");
+        }
       }
       updateAuthUI();
       await refreshAllData(false);
@@ -536,9 +590,9 @@
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
-      el.classList.remove("hidden");
+      el.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
     function formatBRL(v) {
@@ -550,7 +604,7 @@
     }
 
     async function logMinistroAction(acao) {
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       await sb.from("igreja_logs").insert([{ ministro_nome: currentMinistro.nome, acao }]);
     }
 
@@ -575,7 +629,7 @@
         rifas = rRes.data || [];
         rifaNumeros = nRes.data || [];
 
-        if (currentMinistro) {
+        if (isAuthenticated()) {
           const [minRes, logRes] = await Promise.all([
             sb.from("igreja_ministros").select("*").order("nome", { ascending: true }),
             sb.from("igreja_logs").select("*").order("criado_em", { ascending: false }).limit(40)
@@ -584,20 +638,21 @@
           auditLogs = logRes.data || [];
         }
 
+        updateAuthUI();
         applySiteTheme();
         renderMediaFeed();
         renderEscala();
         renderRifas();
-        if (currentMinistro) renderPainelMinistro();
+        if (isAuthenticated()) renderPainelMinistro();
 
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        txt.textContent = "Supabase Conectado";
-        if (feedback) showToast("✅ Dados atualizados!");
+        dot.className = "w-1.5 h-1.5 bg-emerald-400 inline-block";
+        txt.textContent = "Online";
+        if (feedback) showToast("Dados atualizados.");
       } catch (err) {
-        console.error(err);
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        txt.textContent = "Erro na Nuvem";
-        if (feedback) showToast("Verifique se o SQL foi rodado no Supabase.");
+        console.error("Erro Supabase:", err);
+        dot.className = "w-1.5 h-1.5 bg-red-500 inline-block";
+        txt.textContent = "Falha de conexão";
+        if (feedback) showToast("Erro ao conectar ao Supabase: " + (err.message || "verifique a chave"));
       }
     }
 
@@ -615,7 +670,7 @@
 
       const btnPos = siteConfig.buttons_pos || "left";
       const btnWrap = document.getElementById("hero-buttons-wrap");
-      btnWrap.className = "flex flex-wrap gap-2.5 mt-5 " + (
+      btnWrap.className = "flex flex-wrap gap-3 mt-8 " + (
         btnPos === "center" ? "justify-center" :
         btnPos === "right" ? "justify-end" :
         btnPos === "stack-center" ? "flex-col items-center" : "justify-start"
@@ -624,16 +679,16 @@
       const bannerImg = document.getElementById("hero-banner-img");
       if (siteConfig.banner_url) {
         bannerImg.src = siteConfig.banner_url;
-        bannerImg.classList.remove("hidden");
+        bannerImg.style.display = "block";
       } else {
-        bannerImg.classList.add("hidden");
+        bannerImg.style.display = "none";
       }
 
       document.body.style.backgroundImage = siteConfig.bg_url ? `url("${siteConfig.bg_url}")` : "";
       if (siteConfig.color_primary) document.documentElement.style.setProperty("--cor-primaria", siteConfig.color_primary);
       if (siteConfig.color_accent) document.documentElement.style.setProperty("--cor-destaque", siteConfig.color_accent);
 
-      if (currentMinistro) {
+      if (isAuthenticated()) {
         document.getElementById("cfg-church-name").value = name;
         document.getElementById("cfg-church-sub").value = sub;
         document.getElementById("cfg-title-align").value = align;
@@ -646,16 +701,16 @@
     }
 
     function openPainelTab() {
-      if (!currentMinistro) {
+      if (!isAuthenticated()) {
         openLoginModal();
-        showToast("Faça login como ministro primeiro.");
+        showToast("Acesso restrito. Faça login.");
         return;
       }
       switchTab("painel");
     }
 
     function switchTab(tab) {
-      if (tab === "painel" && !currentMinistro) {
+      if (tab === "painel" && !isAuthenticated()) {
         openLoginModal();
         return;
       }
@@ -665,33 +720,36 @@
         const btn = document.getElementById(`tab-btn-${t}`);
         if (!view || !btn) return;
         const active = t === tab;
-        view.classList.toggle("hidden", !active);
-        if (t === "painel") {
-          btn.className = active
-            ? "px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-400 text-slate-950 shrink-0 transition"
-            : "px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white shrink-0 transition";
-        } else {
-          btn.className = active
-            ? "px-3.5 py-2 rounded-xl text-xs font-black bg-white text-slate-900 shrink-0 transition"
-            : "px-3.5 py-2 rounded-xl text-xs font-black bg-white/10 text-white hover:bg-white/20 shrink-0 transition";
+        view.style.display = active ? "flex" : "none";
+
+        if (t === "painel" && !isAuthenticated()) {
+          btn.style.display = "none";
+          return;
         }
+        btn.className = active
+          ? "px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-amber-500 text-white shrink-0 transition"
+          : "px-5 py-3 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-zinc-400 hover:text-white shrink-0 transition";
       });
+      updateAuthUI();
     }
 
     function openLoginModal() {
       document.getElementById("login-user").value = "";
       document.getElementById("login-pass").value = "";
-      document.getElementById("modal-login").classList.remove("hidden");
+      showEl("login-error-detail", false);
+      showEl("modal-login", true, "flex");
     }
 
     function closeLoginModal() {
-      document.getElementById("modal-login").classList.add("hidden");
+      showEl("modal-login", false);
     }
 
     async function submitMinistroLogin(e) {
       e.preventDefault();
       const usuario = document.getElementById("login-user").value.trim().toLowerCase();
       const senha = document.getElementById("login-pass").value.trim();
+      const errBox = document.getElementById("login-error-detail");
+      showEl("login-error-detail", false);
 
       const { data, error } = await sb
         .from("igreja_ministros")
@@ -700,8 +758,15 @@
         .eq("senha", senha)
         .maybeSingle();
 
-      if (error || !data) {
-        showToast("❌ Usuário ou senha incorretos.");
+      if (error) {
+        errBox.textContent = "Erro no Supabase: " + error.message + " (Verifique a chave anon em Project Settings > API)";
+        showEl("login-error-detail", true);
+        return;
+      }
+
+      if (!data) {
+        errBox.textContent = "Usuário ou senha inválidos.";
+        showEl("login-error-detail", true);
         return;
       }
 
@@ -710,7 +775,7 @@
       closeLoginModal();
       updateAuthUI();
       await refreshAllData(false);
-      showToast(`Bem-vindo(a), ${currentMinistro.nome}!`);
+      showToast(`Bem-vindo(a), ${currentMinistro.nome}.`);
     }
 
     function logoutMinistro() {
@@ -721,35 +786,36 @@
       if (currentTab === "painel") switchTab("inicio");
       updateAuthUI();
       refreshAllData(false);
-      showToast("Você saiu da Área do Ministro.");
+      showToast("Sessão encerrada.");
     }
 
     function updateAuthUI() {
-      const logged = Boolean(currentMinistro);
+      const logged = isAuthenticated();
       const master = isMasterAdmin();
-      document.getElementById("btn-ministro-login").classList.toggle("hidden", logged);
-      document.getElementById("btn-ministro-logout").classList.toggle("hidden", !logged);
-      document.getElementById("ministro-session-bar").classList.toggle("hidden", !logged);
-      document.getElementById("tab-btn-painel").classList.toggle("hidden", !logged);
-      document.getElementById("admin-badge").classList.toggle("hidden", !master);
-      document.getElementById("admin-only-ministros").classList.toggle("hidden", !master);
-      document.getElementById("btn-quick-post-media").classList.toggle("hidden", !logged);
-      document.getElementById("th-escala-audit").classList.toggle("hidden", !logged);
-      document.getElementById("ministro-escala-editor").classList.toggle("hidden", !logged);
-      document.getElementById("ministro-rifa-controls").classList.toggle("hidden", !logged);
-      document.getElementById("ministro-rifa-actions").classList.toggle("hidden", !logged);
-      document.getElementById("legend-visitor").classList.toggle("hidden", logged);
-      document.getElementById("legend-ministro").classList.toggle("hidden", !logged);
-      document.getElementById("rifa-audit-tag").classList.toggle("hidden", !logged);
+
+      showEl("btn-ministro-login", !logged, "inline-block");
+      showEl("btn-ministro-logout", logged, "inline-block");
+      showEl("ministro-session-bar", logged, "block");
+      showEl("tab-btn-painel", logged, "inline-block");
+      showEl("admin-badge", master, "inline-block");
+      showEl("admin-only-ministros", master, "block");
+      showEl("btn-quick-post-media", logged, "inline-block");
+      showEl("th-escala-audit", logged, "table-cell");
+      showEl("ministro-escala-editor", logged, "block");
+      showEl("ministro-rifa-controls", logged, "flex");
+      showEl("ministro-rifa-actions", logged, "flex");
+      showEl("legend-visitor", !logged, "grid");
+      showEl("legend-ministro", logged, "grid");
+      showEl("rifa-audit-tag", logged, "inline-block");
 
       if (logged) {
-        document.getElementById("logged-ministro-label").textContent = `${currentMinistro.nome} (${currentMinistro.cargo})`;
+        document.getElementById("logged-ministro-label").textContent = `${currentMinistro.nome} — ${currentMinistro.cargo}`;
       }
     }
 
     function toggleMediaInputMode() {
       const tipo = document.getElementById("media-type").value;
-      document.getElementById("media-file-wrap").classList.toggle("hidden", tipo !== "foto");
+      showEl("media-file-wrap", tipo === "foto", "block");
     }
 
     async function previewMediaFile(e) {
@@ -758,21 +824,21 @@
       uploadedMediaDataUrl = await fileToCompressedDataUrl(file, 960, 0.76);
       const prev = document.getElementById("media-file-preview");
       prev.src = uploadedMediaDataUrl;
-      prev.classList.remove("hidden");
+      prev.style.display = "block";
     }
 
     async function handleBgUpload(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       uploadedBgDataUrl = await fileToCompressedDataUrl(file, 1200, 0.72);
-      showToast("Foto de fundo carregada! Clique em Salvar Visual.");
+      showToast("Imagem de fundo pronta. Clique em Aplicar Identidade Visual.");
     }
 
     async function handlePrizeFile(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       uploadedPrizeDataUrl = await fileToCompressedDataUrl(file, 800, 0.75);
-      showToast("Foto do prêmio anexada!");
+      showToast("Imagem do prêmio anexada.");
     }
 
     function toYoutubeEmbed(url) {
@@ -783,7 +849,7 @@
     function renderMediaFeed() {
       const feed = document.getElementById("media-feed");
       if (!mediaList.length) {
-        feed.innerHTML = `<div class="sm:col-span-2 glass-card rounded-3xl p-8 text-center border border-slate-200 text-xs font-bold text-slate-500">Nenhuma foto ou vídeo publicado ainda.</div>`;
+        feed.innerHTML = `<div class="sm:col-span-2 surface-panel p-10 text-center text-xs font-bold uppercase tracking-widest text-zinc-500">Nenhuma publicação registrada.</div>`;
         return;
       }
 
@@ -792,26 +858,26 @@
         if (item.tipo === "video") {
           const yt = toYoutubeEmbed(item.url);
           mediaHtml = yt
-            ? `<iframe class="w-full h-56 rounded-2xl" src="${yt}" allowfullscreen></iframe>`
-            : `<video class="w-full h-56 rounded-2xl bg-black" controls src="${item.url}"></video>`;
+            ? `<iframe class="w-full h-60" src="${yt}" allowfullscreen></iframe>`
+            : `<video class="w-full h-60 bg-black" controls src="${item.url}"></video>`;
         } else {
-          mediaHtml = `<img src="${item.url}" alt="${item.titulo}" class="w-full h-56 object-cover rounded-2xl" />`;
+          mediaHtml = `<img src="${item.url}" alt="${item.titulo}" class="w-full h-60 object-cover border-b border-zinc-200" />`;
         }
 
-        const delBtn = currentMinistro
-          ? `<button onclick="deleteMedia('${item.id}')" class="text-xs font-bold text-rose-600">Excluir</button>`
+        const delBtn = isAuthenticated()
+          ? `<button onclick="deleteMedia('${item.id}')" class="text-[11px] font-bold uppercase text-red-700">Excluir</button>`
           : "";
-        const authorBadge = currentMinistro && item.publicado_por
-          ? `<p class="text-[11px] font-bold text-emerald-700 mt-1">Publicado por: ${item.publicado_por}</p>`
+        const authorBadge = isAuthenticated() && item.publicado_por
+          ? `<p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 mt-1">Por: ${item.publicado_por}</p>`
           : "";
 
         return `
-          <article class="glass-card border border-slate-200 rounded-3xl p-4 shadow-sm flex flex-col gap-2.5">
+          <article class="surface-panel overflow-hidden flex flex-col">
             ${mediaHtml}
-            <div class="flex items-start justify-between gap-2">
+            <div class="p-5 flex items-start justify-between gap-3">
               <div>
-                <h4 class="text-base font-black text-slate-900">${item.titulo}</h4>
-                ${item.descricao ? `<p class="text-xs text-slate-600 mt-0.5">${item.descricao}</p>` : ""}
+                <h4 class="font-brand text-base font-bold uppercase text-zinc-900">${item.titulo}</h4>
+                ${item.descricao ? `<p class="text-xs text-zinc-600 mt-1 leading-relaxed">${item.descricao}</p>` : ""}
                 ${authorBadge}
               </div>
               ${delBtn}
@@ -822,36 +888,36 @@
 
     async function publishMedia(e) {
       e.preventDefault();
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       const tipo = document.getElementById("media-type").value;
       const titulo = document.getElementById("media-title").value.trim();
       const typedUrl = document.getElementById("media-url").value.trim();
       const url = (tipo === "foto" && uploadedMediaDataUrl) ? uploadedMediaDataUrl : typedUrl;
       const descricao = document.getElementById("media-desc").value.trim();
 
-      if (!url) return showToast("Escolha uma foto ou cole um link.");
+      if (!url) return showToast("Selecione uma foto ou informe a URL.");
 
       const { error } = await sb.from("igreja_midias").insert([{
         tipo, titulo, url, descricao, publicado_por: currentMinistro.nome
       }]);
-      if (error) return showToast("Erro ao publicar (se a foto for grande, tente outra).");
+      if (error) return showToast("Erro ao publicar: " + error.message);
 
       await logMinistroAction(`Publicou ${tipo}: "${titulo}"`);
       uploadedMediaDataUrl = "";
       document.getElementById("media-file").value = "";
-      document.getElementById("media-file-preview").classList.add("hidden");
+      showEl("media-file-preview", false);
       document.getElementById("media-title").value = "";
       document.getElementById("media-url").value = "";
       document.getElementById("media-desc").value = "";
       await refreshAllData(false);
       switchTab("inicio");
-      showToast("✅ Publicado na página inicial!");
+      showToast("Publicação concluída.");
     }
 
     async function deleteMedia(id) {
-      if (!currentMinistro || !confirm("Excluir esta publicação?")) return;
+      if (!isAuthenticated() || !confirm("Excluir esta publicação?")) return;
       await sb.from("igreja_midias").delete().eq("id", id);
-      await logMinistroAction("Removeu uma foto/vídeo do mural");
+      await logMinistroAction("Excluiu uma publicação");
       await refreshAllData(false);
       showToast("Publicação removida.");
     }
@@ -885,32 +951,32 @@
       const tbody = document.getElementById("escala-table-body");
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-xs text-slate-500">Nenhuma data escalada neste mês.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs uppercase tracking-wider text-zinc-500">Nenhuma data escalada neste período.</td></tr>`;
       } else {
         tbody.innerHTML = rows.map(r => `
           <tr>
-            <td class="py-3 pr-3 font-black text-amber-800 whitespace-nowrap">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} <span class="text-xs text-slate-500 capitalize">(${r.wd})</span></td>
-            <td class="py-3 px-3 font-bold text-slate-900">${r.ministros || "—"}</td>
-            <td class="py-3 pl-3 text-slate-700">${r.vestes || "—"}</td>
-            ${currentMinistro ? `<td class="py-3 pl-3 text-xs font-bold text-emerald-700">${r.alterado_por || "—"}</td>` : ""}
+            <td class="py-3.5 pr-4 font-bold text-zinc-900 whitespace-nowrap">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} <span class="text-xs text-zinc-500 uppercase">(${r.wd})</span></td>
+            <td class="py-3.5 px-4 font-semibold text-zinc-900">${r.ministros || "—"}</td>
+            <td class="py-3.5 pl-4 text-zinc-700">${r.vestes || "—"}</td>
+            ${isAuthenticated() ? `<td class="py-3.5 pl-4 text-xs font-bold text-emerald-800">${r.alterado_por || "—"}</td>` : ""}
           </tr>`).join("");
       }
 
-      if (currentMinistro) {
+      if (isAuthenticated()) {
         const firstWd = new Date(y, m, 1).getDay();
         const grid = document.getElementById("calendar-grid");
         let html = "";
-        for (let i = 0; i < firstWd; i++) html += `<div class="h-16 rounded-xl bg-slate-100"></div>`;
+        for (let i = 0; i < firstWd; i++) html += `<div class="h-16 bg-zinc-100 border border-zinc-200"></div>`;
         for (let d = 1; d <= daysInMonth; d++) {
           const iso = toIsoDate(y, m, d);
           const item = escalaMap[iso];
           const active = item && (item.ministros || item.vestes);
           html += `
-            <button onclick="openEscalaModal('${iso}', ${d})" class="h-16 rounded-xl p-1.5 flex flex-col justify-between text-left border ${
-              active ? "bg-amber-100 border-amber-400" : "bg-white border-slate-200"
+            <button onclick="openEscalaModal('${iso}', ${d})" class="h-16 p-2 flex flex-col justify-between text-left border ${
+              active ? "bg-amber-50 border-amber-600" : "bg-white border-zinc-300 hover:border-zinc-900"
             }">
-              <span class="text-xs font-black">${d}</span>
-              <span class="text-[10px] font-bold truncate w-full text-slate-700">${active ? item.ministros : "Livre"}</span>
+              <span class="text-xs font-bold">${d}</span>
+              <span class="text-[10px] font-semibold truncate w-full text-zinc-700">${active ? item.ministros : "Livre"}</span>
             </button>`;
         }
         grid.innerHTML = html;
@@ -918,23 +984,23 @@
     }
 
     function openEscalaModal(iso, day) {
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       selectedEscalaIso = iso;
       const item = escalaMap[iso] || {};
       document.getElementById("escala-modal-title").textContent = `Dia ${day}`;
       document.getElementById("inp-escala-ministros").value = item.ministros || "";
       document.getElementById("inp-escala-vestes").value = item.vestes || "";
-      document.getElementById("modal-escala-day").classList.remove("hidden");
+      showEl("modal-escala-day", true, "flex");
     }
 
     function closeEscalaModal() {
-      document.getElementById("modal-escala-day").classList.add("hidden");
+      showEl("modal-escala-day", false);
       selectedEscalaIso = null;
     }
 
     async function saveEscalaDay(e) {
       e.preventDefault();
-      if (!currentMinistro || !selectedEscalaIso) return;
+      if (!isAuthenticated() || !selectedEscalaIso) return;
       const ministros = document.getElementById("inp-escala-ministros").value.trim();
       const vestes = document.getElementById("inp-escala-vestes").value.trim();
       if (!ministros && !vestes) return deleteEscalaDay();
@@ -946,14 +1012,14 @@
         alterado_por: currentMinistro.nome,
         atualizado_em: new Date().toISOString()
       });
-      await logMinistroAction(`Editou escala do dia ${selectedEscalaIso} (${ministros})`);
+      await logMinistroAction(`Editou escala do dia ${selectedEscalaIso}`);
       closeEscalaModal();
       await refreshAllData(false);
-      showToast("✅ Escala salva!");
+      showToast("Escala atualizada.");
     }
 
     async function deleteEscalaDay() {
-      if (!currentMinistro || !selectedEscalaIso) return;
+      if (!isAuthenticated() || !selectedEscalaIso) return;
       await sb.from("igreja_escala").delete().eq("data_iso", selectedEscalaIso);
       await logMinistroAction(`Removeu escala do dia ${selectedEscalaIso}`);
       closeEscalaModal();
@@ -969,23 +1035,22 @@
 
     function renderRifas() {
       const tabs = document.getElementById("rifas-tabs");
-      const panel = document.getElementById("active-rifa-panel");
-      const empty = document.getElementById("empty-rifas");
       const rifa = getActiveRifa();
+      const logged = isAuthenticated();
 
       if (!rifa) {
         tabs.innerHTML = "";
-        panel.classList.add("hidden");
-        empty.classList.remove("hidden");
+        showEl("active-rifa-panel", false);
+        showEl("empty-rifas", true, "block");
         return;
       }
 
-      empty.classList.add("hidden");
-      panel.classList.remove("hidden");
+      showEl("empty-rifas", false);
+      showEl("active-rifa-panel", true, "flex");
 
       tabs.innerHTML = rifas.map(r => `
-        <button onclick="selectRifaTab('${r.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-black border ${
-          r.id === rifa.id ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200"
+        <button onclick="selectRifaTab('${r.id}')" class="shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider border ${
+          r.id === rifa.id ? "bg-zinc-900 text-white border-zinc-900" : "bg-white text-zinc-700 border-zinc-300"
         }">${r.titulo}</button>`).join("");
 
       document.getElementById("rifa-title").textContent = rifa.titulo;
@@ -995,9 +1060,9 @@
       const prizeImg = document.getElementById("rifa-prize-img");
       if (rifa.foto_premio) {
         prizeImg.src = rifa.foto_premio;
-        prizeImg.classList.remove("hidden");
+        prizeImg.style.display = "block";
       } else {
-        prizeImg.classList.add("hidden");
+        prizeImg.style.display = "none";
       }
 
       const numsDaRifa = rifaNumeros.filter(n => n.rifa_id === rifa.id);
@@ -1006,8 +1071,8 @@
       const livres = rifa.qtd_numeros - numsDaRifa.length;
       document.getElementById("rifa-stats-tag").textContent = `${livres} disponíveis de ${rifa.qtd_numeros}`;
 
-      if (currentMinistro) {
-        document.getElementById("rifa-audit-tag").textContent = rifa.alterado_por ? `Criada/editada por: ${rifa.alterado_por}` : "";
+      if (logged) {
+        document.getElementById("rifa-audit-tag").textContent = rifa.alterado_por ? `Criada por: ${rifa.alterado_por}` : "";
       }
 
       let html = "";
@@ -1015,18 +1080,18 @@
         const info = mapNums[i];
         const label = formatNumLabel(i, rifa.qtd_numeros);
 
-        if (!currentMinistro) {
+        if (!logged) {
           const cls = info
-            ? "bg-slate-400 text-white cursor-default"
-            : "bg-blue-600 text-white cursor-default";
-          html += `<div class="h-12 rounded-xl font-black text-sm flex items-center justify-center ${cls}">${label}</div>`;
+            ? "bg-zinc-400 text-white cursor-default"
+            : "bg-blue-700 text-white cursor-default";
+          html += `<div class="h-12 font-bold text-xs flex items-center justify-center border border-black/10 ${cls}">${label}</div>`;
         } else {
           const picked = multiSelectMode && multiSelectedNums.has(i);
-          let cls = "bg-blue-600 text-white";
-          if (info) cls = info.pago ? "bg-emerald-600 text-white" : "bg-amber-500 text-white";
-          else if (picked) cls = "bg-indigo-600 text-white ring-2 ring-indigo-300";
+          let cls = "bg-blue-700 text-white";
+          if (info) cls = info.pago ? "bg-emerald-700 text-white" : "bg-amber-600 text-white";
+          else if (picked) cls = "bg-zinc-900 text-white ring-2 ring-amber-500";
 
-          html += `<button onclick="handleMinistroNumClick(${i})" class="h-12 rounded-xl font-black text-sm active:scale-90 transition ${cls}">${label}</button>`;
+          html += `<button onclick="handleMinistroNumClick(${i})" class="h-12 font-bold text-xs border border-black/10 transition ${cls}">${label}</button>`;
         }
       }
       document.getElementById("numbers-grid").innerHTML = html;
@@ -1041,19 +1106,19 @@
     }
 
     function openNewRifaModal() {
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       uploadedPrizeDataUrl = "";
       document.getElementById("new-rifa-foto-file").value = "";
-      document.getElementById("modal-new-rifa").classList.remove("hidden");
+      showEl("modal-new-rifa", true, "flex");
     }
 
     function closeNewRifaModal() {
-      document.getElementById("modal-new-rifa").classList.add("hidden");
+      showEl("modal-new-rifa", false);
     }
 
     async function submitNewRifa(e) {
       e.preventDefault();
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       const titulo = document.getElementById("new-rifa-name").value.trim();
       const causa_nobre = document.getElementById("new-rifa-causa").value.trim();
       const foto_premio = uploadedPrizeDataUrl || document.getElementById("new-rifa-foto").value.trim();
@@ -1064,51 +1129,51 @@
         titulo, causa_nobre, foto_premio, valor_numero, qtd_numeros, alterado_por: currentMinistro.nome
       }]).select().single();
 
-      if (error) return showToast("Erro ao criar rifa.");
+      if (error) return showToast("Erro ao criar campanha.");
       activeRifaId = data.id;
       uploadedPrizeDataUrl = "";
       await logMinistroAction(`Criou a rifa "${titulo}"`);
       closeNewRifaModal();
       await refreshAllData(false);
-      showToast("✅ Rifa criada!");
+      showToast("Campanha criada.");
     }
 
     async function deleteCurrentRifa() {
       const rifa = getActiveRifa();
-      if (!currentMinistro || !rifa || !confirm(`Excluir a rifa "${rifa.titulo}"?`)) return;
+      if (!isAuthenticated() || !rifa || !confirm(`Excluir "${rifa.titulo}"?`)) return;
       await sb.from("rifas").delete().eq("id", rifa.id);
       await logMinistroAction(`Excluiu a rifa "${rifa.titulo}"`);
       activeRifaId = null;
       await refreshAllData(false);
-      showToast("Rifa excluída.");
+      showToast("Campanha excluída.");
     }
 
     function toggleMultiSelectMode() {
+      if (!isAuthenticated()) return;
       multiSelectMode = !multiSelectMode;
       multiSelectedNums.clear();
       renderRifas();
     }
 
     function updateMultiBar() {
-      const bar = document.getElementById("multi-action-bar");
       const rifa = getActiveRifa();
-      if (currentMinistro && multiSelectMode && multiSelectedNums.size > 0 && rifa) {
-        document.getElementById("multi-bar-count").textContent = `${multiSelectedNums.size} números selecionados`;
+      if (isAuthenticated() && multiSelectMode && multiSelectedNums.size > 0 && rifa) {
+        document.getElementById("multi-bar-count").textContent = `${multiSelectedNums.size} selecionados`;
         document.getElementById("multi-bar-total").textContent = `Total: ${formatBRL(multiSelectedNums.size * rifa.valor_numero)}`;
-        bar.classList.remove("hidden");
+        showEl("multi-action-bar", true, "flex");
       } else {
-        bar.classList.add("hidden");
+        showEl("multi-action-bar", false);
       }
     }
 
     function handleMinistroNumClick(num) {
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       const rifa = getActiveRifa();
       if (!rifa) return;
 
       if (multiSelectMode) {
         const exists = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === num);
-        if (exists) return showToast(`Número já reservado para ${exists.comprador_nome}`);
+        if (exists) return showToast(`Número reservado para ${exists.comprador_nome}`);
         if (multiSelectedNums.has(num)) multiSelectedNums.delete(num);
         else multiSelectedNums.add(num);
         renderRifas();
@@ -1119,21 +1184,21 @@
       const info = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === num);
       document.getElementById("m-num-badge").textContent = formatNumLabel(num, rifa.qtd_numeros);
       document.getElementById("m-buyer-input").value = info ? info.comprador_nome : "";
-      document.getElementById("m-num-status").textContent = info ? (info.pago ? "Pago" : "Não Pago") : "Número Livre";
-      document.getElementById("m-num-audit").textContent = info?.alterado_por ? `Alterado por: ${info.alterado_por}` : "";
-      document.getElementById("m-btn-free").classList.toggle("hidden", !info);
-      document.getElementById("modal-num").classList.remove("hidden");
+      document.getElementById("m-num-status").textContent = info ? (info.pago ? "Pago" : "Pendente") : "Disponível";
+      document.getElementById("m-num-audit").textContent = info?.alterado_por ? `Registrado por: ${info.alterado_por}` : "";
+      showEl("m-btn-free", Boolean(info), "block");
+      showEl("modal-num", true, "flex");
     }
 
     function closeNumModal() {
-      document.getElementById("modal-num").classList.add("hidden");
+      showEl("modal-num", false);
       selectedNum = null;
     }
 
     async function saveNumber(pago) {
-      if (!currentMinistro || selectedNum === null) return;
+      if (!isAuthenticated() || selectedNum === null) return;
       const nome = document.getElementById("m-buyer-input").value.trim();
-      if (!nome) return showToast("Digite o nome do comprador.");
+      if (!nome) return showToast("Informe o nome do participante.");
       const rifa = getActiveRifa();
       const existing = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === selectedNum);
       const now = new Date().toISOString();
@@ -1149,14 +1214,14 @@
         }]);
       }
 
-      await logMinistroAction(`Marcou nº ${selectedNum} (${nome}) como ${pago ? "PAGO" : "NÃO PAGO"} na rifa "${rifa.titulo}"`);
+      await logMinistroAction(`Registrou nº ${selectedNum} (${nome}) como ${pago ? "PAGO" : "PENDENTE"}`);
       closeNumModal();
       await refreshAllData(false);
-      showToast("✅ Número salvo!");
+      showToast("Registro salvo.");
     }
 
     async function clearNumber() {
-      if (!currentMinistro || selectedNum === null) return;
+      if (!isAuthenticated() || selectedNum === null) return;
       const rifa = getActiveRifa();
       const existing = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === selectedNum);
       if (!existing) return;
@@ -1168,19 +1233,20 @@
     }
 
     function openMultiModal() {
+      if (!isAuthenticated()) return;
       document.getElementById("mm-title").textContent = `${multiSelectedNums.size} Números Selecionados`;
       document.getElementById("mm-buyer-input").value = "";
-      document.getElementById("modal-multi").classList.remove("hidden");
+      showEl("modal-multi", true, "flex");
     }
 
     function closeMultiModal() {
-      document.getElementById("modal-multi").classList.add("hidden");
+      showEl("modal-multi", false);
     }
 
     async function saveMultiNumbers(pago) {
-      if (!currentMinistro || !multiSelectedNums.size) return;
+      if (!isAuthenticated() || !multiSelectedNums.size) return;
       const nome = document.getElementById("mm-buyer-input").value.trim();
-      if (!nome) return showToast("Digite o nome do comprador.");
+      if (!nome) return showToast("Informe o nome do participante.");
       const rifa = getActiveRifa();
       const now = new Date().toISOString();
       const nums = Array.from(multiSelectedNums).sort((a, b) => a - b);
@@ -1190,15 +1256,16 @@
         data_reserva: now, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
       })));
 
-      await logMinistroAction(`Marcou ${nums.length} números (${nums.join(", ")}) para ${nome}`);
+      await logMinistroAction(`Registrou ${nums.length} números (${nums.join(", ")}) para ${nome}`);
       closeMultiModal();
       multiSelectMode = false;
       multiSelectedNums.clear();
       await refreshAllData(false);
-      showToast("✅ Números salvos!");
+      showToast("Números registrados.");
     }
 
     function openInadimplentesModal() {
+      if (!isAuthenticated()) return;
       const rifa = getActiveRifa();
       if (!rifa) return;
       const nums = rifaNumeros.filter(n => n.rifa_id === rifa.id);
@@ -1212,31 +1279,32 @@
       document.getElementById("fin-pendente").textContent = formatBRL(pend);
       document.getElementById("fin-list").innerHTML = pendentes.length
         ? pendentes.map(p => `
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+            <div class="p-3 bg-zinc-50 border border-zinc-200 flex justify-between items-center text-xs">
               <div>
-                <p class="font-black">${formatNumLabel(p.numero, rifa.qtd_numeros)} — ${p.comprador_nome}</p>
-                <p class="text-slate-500">Por: ${p.alterado_por || "—"}</p>
+                <p class="font-bold">${formatNumLabel(p.numero, rifa.qtd_numeros)} — ${p.comprador_nome}</p>
+                <p class="text-zinc-500">Por: ${p.alterado_por || "—"}</p>
               </div>
-              <button onclick="markPaidQuick('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-black">Pagar</button>
+              <button onclick="markPaidQuick('${p.id}')" class="px-3 py-1.5 bg-emerald-700 text-white font-bold uppercase">Quitar</button>
             </div>`).join("")
-        : `<p class="text-xs text-slate-500 text-center py-4">Nenhum pendente!</p>`;
-      document.getElementById("modal-financeiro").classList.remove("hidden");
+        : `<p class="text-xs text-zinc-500 text-center py-4 uppercase">Sem pendências financeiras.</p>`;
+      showEl("modal-financeiro", true, "flex");
     }
 
     function closeInadimplentesModal() {
-      document.getElementById("modal-financeiro").classList.add("hidden");
+      showEl("modal-financeiro", false);
     }
 
     async function markPaidQuick(id) {
+      if (!isAuthenticated()) return;
       await sb.from("rifa_numeros").update({ pago: true, data_pagamento: new Date().toISOString(), alterado_por: currentMinistro.nome }).eq("id", id);
-      await logMinistroAction("Baixou pagamento pendente na rifa");
+      await logMinistroAction("Quitou pendência na rifa");
       await refreshAllData(false);
       openInadimplentesModal();
     }
 
     async function saveSiteLayout(e) {
       e.preventDefault();
-      if (!currentMinistro) return;
+      if (!isAuthenticated()) return;
       const bgVal = uploadedBgDataUrl || document.getElementById("cfg-bg-url").value.trim();
 
       const entries = [
@@ -1254,45 +1322,45 @@
       })));
       uploadedBgDataUrl = "";
       document.getElementById("cfg-bg-file").value = "";
-      await logMinistroAction("Atualizou posição do nome/botões, fundo ou cores do site");
+      await logMinistroAction("Atualizou identidade visual do portal");
       await refreshAllData(false);
-      showToast("✅ Layout salvo para todos!");
+      showToast("Identidade visual aplicada.");
     }
 
     function renderPainelMinistro() {
       if (isMasterAdmin()) {
         document.getElementById("ministros-list").innerHTML = ministrosList.map(m => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 text-xs">
             <div>
-              <p class="font-black text-slate-900">${m.nome} <span class="text-slate-400">(@${m.usuario})</span></p>
-              <p class="text-slate-500">Senha: ${m.senha}</p>
+              <p class="font-bold text-zinc-900">${m.nome} <span class="text-zinc-500">(@${m.usuario})</span></p>
+              <p class="text-zinc-500">Senha: ${m.senha}</p>
             </div>
-            ${m.usuario !== "admin" ? `<button onclick="deleteMinistro('${m.id}')" class="text-rose-600 font-bold">Remover</button>` : ""}
+            ${m.usuario !== "admin" ? `<button onclick="deleteMinistro('${m.id}')" class="text-red-700 font-bold uppercase">Remover</button>` : ""}
           </div>`).join("");
       }
 
       document.getElementById("audit-logs-list").innerHTML = auditLogs.length
         ? auditLogs.map(l => {
             const dt = new Date(l.criado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-            return `<div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs"><strong class="text-emerald-900">${l.ministro_nome}</strong> — ${l.acao} <span class="text-slate-400">(${dt})</span></div>`;
+            return `<div class="p-3 bg-zinc-50 border-l-2 border-emerald-700 text-xs"><strong class="text-zinc-900">${l.ministro_nome}</strong> — ${l.acao} <span class="text-zinc-400">(${dt})</span></div>`;
           }).join("")
-        : `<p class="text-xs text-slate-400">Nenhuma alteração registrada ainda.</p>`;
+        : `<p class="text-xs text-zinc-400">Nenhum registro.</p>`;
     }
 
     async function createMinistroUser(e) {
       e.preventDefault();
-      if (!isMasterAdmin()) return showToast("Apenas o administrador pode cadastrar ministros.");
+      if (!isMasterAdmin()) return showToast("Acesso exclusivo do administrador.");
       const nome = document.getElementById("new-min-nome").value.trim();
       const usuario = document.getElementById("new-min-user").value.trim().toLowerCase();
       const senha = document.getElementById("new-min-pass").value.trim();
       const { error } = await sb.from("igreja_ministros").insert([{ nome, usuario, senha }]);
-      if (error) return showToast("Erro: usuário já existe.");
-      await logMinistroAction(`Cadastrou acesso para o ministro ${nome}`);
+      if (error) return showToast("Erro ao cadastrar: " + error.message);
+      await logMinistroAction(`Cadastrou credencial para ${nome}`);
       document.getElementById("new-min-nome").value = "";
       document.getElementById("new-min-user").value = "";
       document.getElementById("new-min-pass").value = "";
       await refreshAllData(false);
-      showToast("✅ Ministro cadastrado!");
+      showToast("Credencial criada.");
     }
 
     async function deleteMinistro(id) {
