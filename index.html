@@ -77,7 +77,7 @@
             </button>
           </nav>
 
-          <!-- ÍCONE DISCRETO DE USUÁRIO (SEM TEXTO) -->
+          <!-- ÍCONE DISCRETO DE USUÁRIO -->
           <button onclick="handleUserIconClick()" title="Acesso" class="w-9 h-9 border border-slate-800 hover:border-slate-600 bg-slate-900/80 flex items-center justify-center text-slate-300 hover:text-white shrink-0 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
@@ -92,9 +92,8 @@
     <!-- ===================================================================== -->
     <main id="public-portal-wrap" class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-8 py-10 pb-24">
 
-      <!-- 1. CULTOS & MÍDIA (PÁGINA PRINCIPAL UNIFICADA) -->
+      <!-- 1. CULTOS & MÍDIA -->
       <section id="view-inicio" class="flex flex-col gap-12">
-        <!-- HERO SOBRE O FUNDO -->
         <div class="py-10 sm:py-16 text-center border-b border-slate-800/80">
           <p class="font-mono-tech text-xs text-destaque uppercase tracking-widest mb-3">
             // portal institucional
@@ -115,7 +114,6 @@
           </div>
         </div>
 
-        <!-- NOSSA HISTÓRIA & MISSÃO -->
         <div class="max-w-4xl mx-auto w-full">
           <p class="font-mono-tech text-xs text-destaque mb-1">// sobre nós</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Nossa História & Missão</h2>
@@ -125,7 +123,6 @@
           </div>
         </div>
 
-        <!-- JANELA DESLIZANTE LATERAL DE DESTAQUES (CARROSSEL) -->
         <div class="max-w-5xl mx-auto w-full">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -149,7 +146,7 @@
         </div>
       </section>
 
-      <!-- 2. ESCALA DA DANÇA (SOMENTE VISITANTE) -->
+      <!-- 2. ESCALA DA DANÇA (VISITANTE) -->
       <section id="view-escala" style="display:none;" class="flex flex-col gap-6 max-w-4xl mx-auto">
         <div class="text-center py-4">
           <h2 class="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white">ESCALA DA DANÇA</h2>
@@ -184,7 +181,7 @@
         </div>
       </section>
 
-      <!-- 3. RIFAS (SOMENTE VISITANTE) -->
+      <!-- 3. RIFAS (VISITANTE) -->
       <section id="view-rifas" style="display:none;" class="flex flex-col gap-6 max-w-5xl mx-auto">
         <div id="rifas-tabs" class="flex gap-2 overflow-x-auto border-b border-slate-800 pb-3"></div>
 
@@ -213,7 +210,7 @@
         </div>
       </section>
 
-      <!-- 4. FAÇA PARTE (SOMENTE VISITANTE — COMPACTO) -->
+      <!-- 4. FAÇA PARTE (VISITANTE) -->
       <section id="view-facaparte" style="display:none;" class="max-w-3xl mx-auto flex flex-col gap-5">
         <div class="text-center py-2">
           <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">FAÇA PARTE</h2>
@@ -229,7 +226,7 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- PAINEL DO MINISTRO / ADMIN (ESTILO CONFIGURAÇÕES DO GOOGLE CHROME) -->
+    <!-- PAINEL DO MINISTRO / ADMIN -->
     <!-- ===================================================================== -->
     <div id="admin-dashboard-wrap" style="display:none;" class="flex-1 flex flex-col md:flex-row min-h-[calc(100vh-4rem)] bg-slate-950/95">
       <!-- MENU LATERAL FIXO -->
@@ -325,7 +322,7 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
               <div>
                 <h3 class="text-base font-bold text-white">Gerenciar Escala da Dança</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Clique em qualquer dia do calendário para definir ministros e vestes.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clique em qualquer dia do calendário para adicionar vários ministros e a veste do dia.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button onclick="changeMonth(-1)" class="px-3 py-1.5 border border-slate-700 text-xs font-mono-tech text-slate-200">←</button>
@@ -357,7 +354,8 @@
                 <h3 id="admin-rifa-title" class="text-lg font-bold text-white">Rifa</h3>
                 <p id="admin-rifa-meta" class="text-xs font-mono-tech text-slate-400 mt-1"></p>
               </div>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openBulkAssignModal()" class="px-3 py-1.5 bg-sky-500/15 border border-sky-400/60 text-sky-300 text-xs font-mono-tech">+ Vários Números p/ Pessoa</button>
                 <button id="btn-toggle-multi" onclick="toggleMultiSelectMode()" class="px-3 py-1.5 border border-slate-600 text-slate-200 text-xs font-mono-tech">Seleção Múltipla</button>
                 <button onclick="deleteCurrentRifa()" class="px-3 py-1.5 border border-red-600/60 text-red-300 text-xs font-mono-tech">Excluir Rifa</button>
               </div>
@@ -442,7 +440,6 @@
 
         <!-- ABA ADMIN 6: MINISTROS & ACESSO -->
         <section id="admin-sec-ministros" style="display:none;" class="flex flex-col gap-6">
-          <!-- TROCAR MINHA SENHA -->
           <div class="card-dark p-6">
             <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Alterar Minha Senha</h3>
             <form onsubmit="changeOwnPassword(event)" class="grid sm:grid-cols-3 gap-3">
@@ -452,7 +449,6 @@
             </form>
           </div>
 
-          <!-- GERENCIAR MINISTROS (EXCLUSIVO ADMIN) -->
           <div id="admin-only-ministros-box" style="display:none;" class="card-dark p-6">
             <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Cadastrar & Gerenciar Ministros</h3>
             <form onsubmit="createMinistroUser(event)" class="grid sm:grid-cols-4 gap-3 mb-5">
@@ -464,7 +460,6 @@
             <div id="ministros-list" class="flex flex-col gap-2"></div>
           </div>
 
-          <!-- HISTÓRICO DE ALTERAÇÕES -->
           <div class="card-dark p-6">
             <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Histórico de Alterações</h3>
             <div id="audit-logs-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto"></div>
@@ -485,7 +480,7 @@
       </div>
     </div>
 
-    <!-- MODAL LOGIN (ABERTO PELO BONEQUINHO) -->
+    <!-- MODAL LOGIN -->
     <div id="modal-login" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <form onsubmit="submitMinistroLogin(event)" class="bg-slate-950 w-full max-w-sm border border-slate-800 p-7 shadow-2xl flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -505,18 +500,33 @@
       </form>
     </div>
 
-    <!-- MODAL ESCALA -->
+    <!-- MODAL ESCALA DA DANÇA (SUPORTE A MÚLTIPLOS NOMES) -->
     <div id="modal-escala-day" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <form onsubmit="saveEscalaDay(event)" class="bg-slate-950 w-full max-w-md border border-slate-800 p-6 shadow-2xl flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <h3 id="escala-modal-title" class="font-mono-tech text-sm font-bold text-white">Dia</h3>
           <button type="button" onclick="closeEscalaModal()" class="w-7 h-7 border border-slate-800 text-slate-400 text-xs">✕</button>
         </div>
-        <input id="inp-escala-ministros" type="text" placeholder="Ministros escalados" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
-        <input id="inp-escala-vestes" type="text" placeholder="Veste do dia" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
-        <div class="flex justify-between pt-2">
-          <button type="button" onclick="deleteEscalaDay()" class="px-4 py-2 border border-red-700 text-red-300 text-xs font-mono-tech">Remover</button>
-          <button type="submit" class="px-5 py-2 bg-destaque text-slate-950 text-xs font-bold">Salvar</button>
+
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1.5">Ministros Escalados (adicione 1 ou mais nomes)</label>
+          <div id="escala-ministros-chips" class="flex flex-wrap gap-1.5 mb-2 min-h-[28px]"></div>
+          <div class="flex gap-2">
+            <input id="inp-escala-novo-ministro" type="text" onkeydown="handleEscalaMinistroKey(event)" placeholder="Digite um nome e clique em +" class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 text-xs text-white" />
+            <button type="button" onclick="addEscalaMinistroChip()" class="px-3.5 py-2 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold">+ Add</button>
+          </div>
+          <!-- SUGESTÕES RÁPIDAS DE NOMES JÁ USADOS -->
+          <div id="escala-quick-names" class="flex flex-wrap gap-1 mt-2"></div>
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Veste do Dia</label>
+          <input id="inp-escala-vestes" type="text" placeholder="Ex: Legging preta, collant branco e faixa dourada" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div class="flex justify-between pt-2 border-t border-slate-800">
+          <button type="button" onclick="deleteEscalaDay()" class="px-4 py-2 border border-red-700 text-red-300 text-xs font-mono-tech">Limpar Dia</button>
+          <button type="submit" class="px-6 py-2 bg-destaque text-slate-950 text-xs font-bold uppercase">Guardar Escala</button>
         </div>
       </form>
     </div>
@@ -549,7 +559,7 @@
       </form>
     </div>
 
-    <!-- MODAL NÚMERO RIFA -->
+    <!-- MODAL NÚMERO RIFA (PERMITE TAMBÉM ADICIONAR MAIS NÚMEROS PARA A MESMA PESSOA) -->
     <div id="modal-num" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <div class="bg-slate-950 w-full max-w-sm border border-slate-800 p-6 shadow-2xl flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -562,16 +572,51 @@
           </div>
           <button onclick="closeNumModal()" class="w-7 h-7 border border-slate-800 text-slate-400 text-xs">✕</button>
         </div>
-        <input id="m-buyer-input" type="text" placeholder="Nome do comprador" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
+
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Nome do Comprador</label>
+          <input id="m-buyer-input" type="text" placeholder="Nome da pessoa" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div id="m-person-other-nums" style="display:none;" class="bg-slate-900/90 border border-slate-800 p-2.5 text-[11px] font-mono-tech text-slate-300"></div>
+
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Adicionar outros números para essa pessoa (opcional)</label>
+          <input id="m-extra-nums-input" type="text" placeholder="Ex: 5, 12, 20-23" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 text-xs font-mono-tech text-white" />
+        </div>
+
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveNumber(false)" class="py-2.5 bg-amber-600 text-white text-xs font-bold">Não Pago</button>
           <button onclick="saveNumber(true)" class="py-2.5 bg-emerald-700 text-white text-xs font-bold">Pago</button>
         </div>
-        <button id="m-btn-free" style="display:none;" onclick="clearNumber()" class="py-2 border border-red-700 text-red-300 text-xs font-mono-tech">Liberar Número</button>
+        <button id="m-btn-free" style="display:none;" onclick="clearNumber()" class="py-2 border border-red-700 text-red-300 text-xs font-mono-tech">Liberar Este Número</button>
       </div>
     </div>
 
-    <!-- MODAL MÚLTIPLOS -->
+    <!-- MODAL ATRIBUIR VÁRIOS NÚMEROS DE UMA VEZ -->
+    <div id="modal-bulk-assign" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="bg-slate-950 w-full max-w-sm border border-slate-800 p-6 shadow-2xl flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-xs font-mono-tech font-bold text-white">Vários Números por Pessoa</h3>
+          <button onclick="closeBulkAssignModal()" class="w-7 h-7 border border-slate-800 text-slate-400 text-xs">✕</button>
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Nome do Comprador</label>
+          <input id="bulk-buyer-input" type="text" placeholder="Nome da pessoa" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Números (separados por vírgula ou intervalo)</label>
+          <input id="bulk-nums-input" type="text" oninput="updateBulkPreview()" placeholder="Ex: 1, 7, 14, 20-25" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs font-mono-tech text-white" />
+          <p id="bulk-preview-info" class="text-[11px] font-mono-tech text-sky-400 mt-1.5"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="submitBulkAssign(false)" class="py-2.5 bg-amber-600 text-white text-xs font-bold">Salvar Não Pago</button>
+          <button onclick="submitBulkAssign(true)" class="py-2.5 bg-emerald-700 text-white text-xs font-bold">Salvar Pago</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL MÚLTIPLOS (SELEÇÃO NA GRADE) -->
     <div id="modal-multi" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <div class="bg-slate-950 w-full max-w-sm border border-slate-800 p-6 shadow-2xl flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -586,7 +631,7 @@
       </div>
     </div>
 
-    <!-- MODAL FINANCEIRO -->
+    <!-- MODAL FINANCEIRO (AGRUPADO POR PESSOA) -->
     <div id="modal-financeiro" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <div class="bg-slate-950 w-full max-w-md border border-slate-800 p-6 shadow-2xl max-h-[85vh] flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -622,6 +667,7 @@
     let currentAdminSec = "destaques";
     let currentViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedEscalaIso = null;
+    let currentEscalaMinistros = [];
 
     let siteConfig = {};
     let mediaList = [];
@@ -679,7 +725,6 @@
       });
     }
 
-    // Extrai automaticamente a paleta escura e de destaque da foto de fundo escolhida
     function extractPaletteFromImage(img) {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
@@ -703,7 +748,6 @@
         }
       }
 
-      // Base escura derivada do tom médio da imagem
       const baseR = Math.max(8, Math.min(28, Math.round((rSum / count) * 0.16)));
       const baseG = Math.max(11, Math.min(32, Math.round((gSum / count) * 0.16)));
       const baseB = Math.max(18, Math.min(42, Math.round((bSum / count) * 0.20)));
@@ -711,7 +755,6 @@
       const toHex = (n) => n.toString(16).padStart(2, "0");
       const primaryHex = `#${toHex(baseR)}${toHex(baseG)}${toHex(baseB)}`;
 
-      // Destaque luminoso harmonizado
       const boost = (c) => Math.min(255, Math.max(95, Math.round(c * 1.18)));
       const accentHex = bestAccent.sat > 0.15
         ? `#${toHex(boost(bestAccent.r))}${toHex(boost(bestAccent.g))}${toHex(boost(bestAccent.b))}`
@@ -747,6 +790,29 @@
 
     function formatNumLabel(num, totalQty) {
       return String(num).padStart(totalQty >= 100 ? 3 : 2, "0");
+    }
+
+    // Interpreta listas e intervalos de números (ex: "1, 5, 10-14")
+    function parseNumbersExpression(expr, maxQty) {
+      const result = new Set();
+      if (!expr) return [];
+      const parts = expr.split(/[,;\s]+/).filter(Boolean);
+      for (const part of parts) {
+        if (part.includes("-")) {
+          const [aStr, bStr] = part.split("-");
+          const a = parseInt(aStr, 10);
+          const b = parseInt(bStr, 10);
+          if (!isNaN(a) && !isNaN(b)) {
+            const start = Math.max(1, Math.min(a, b));
+            const end = Math.min(maxQty, Math.max(a, b));
+            for (let n = start; n <= end; n++) result.add(n);
+          }
+        } else {
+          const n = parseInt(part, 10);
+          if (!isNaN(n) && n >= 1 && n <= maxQty) result.add(n);
+        }
+      }
+      return Array.from(result).sort((a, b) => a - b);
     }
 
     async function logMinistroAction(acao) {
@@ -852,7 +918,6 @@
       });
     }
 
-    // ÍCONE DE USUÁRIO NO TOPO DIREITO
     function handleUserIconClick() {
       if (isAuthenticated()) {
         openAdminDashboard();
@@ -923,7 +988,6 @@
       showToast("Sessão encerrada.");
     }
 
-    // ALTERNÂNCIA ISOLADA DAS ABAS DO PAINEL ADMIN
     function switchAdminSection(sec) {
       if (!isAuthenticated()) return;
       currentAdminSec = sec;
@@ -940,7 +1004,7 @@
       });
     }
 
-    // CARROSSEL HORIZONTAL (PÁGINA PRINCIPAL)
+    // CARROSSEL
     function toYoutubeEmbed(url) {
       const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
       return match ? `https://www.youtube.com/embed/${match[1]}` : null;
@@ -1060,7 +1124,9 @@
       showToast("Removido.");
     }
 
-    // ESCALA DA DANÇA (PÚBLICA + ADMIN)
+    // =========================================================================
+    // ESCALA DA DANÇA (MÚLTIPLOS NOMES POR DIA + PERSISTÊNCIA SUPABASE)
+    // =========================================================================
     function changeMonth(delta) {
       currentViewDate = new Date(currentViewDate.getFullYear(), currentViewDate.getMonth() + delta, 1);
       renderPublicEscala();
@@ -1069,6 +1135,11 @@
 
     function toIsoDate(y, m, d) {
       return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseEscalaMinistros(str) {
+      if (!str) return [];
+      return str.split(/[,;/|\n]+/).map(s => s.trim()).filter(Boolean);
     }
 
     function renderPublicEscala() {
@@ -1090,12 +1161,18 @@
 
       const tbody = document.getElementById("escala-table-body");
       tbody.innerHTML = rows.length
-        ? rows.map(r => `
-            <tr>
-              <td class="py-3.5 px-5 font-mono-tech font-bold text-white whitespace-nowrap">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} - <span class="capitalize">${r.wd}</span></td>
-              <td class="py-3.5 px-5 text-slate-200">${r.ministros || "—"}</td>
-              <td class="py-3.5 px-5 text-slate-300">${r.vestes || "—"}</td>
-            </tr>`).join("")
+        ? rows.map(r => {
+            const nomes = parseEscalaMinistros(r.ministros);
+            const nomesHtml = nomes.length
+              ? `<div class="flex flex-wrap gap-1.5">${nomes.map(n => `<span class="px-2 py-0.5 bg-slate-800/90 border border-slate-700 text-slate-100 text-xs">${n}</span>`).join("")}</div>`
+              : "—";
+            return `
+              <tr>
+                <td class="py-3.5 px-5 font-mono-tech font-bold text-white whitespace-nowrap">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} - <span class="capitalize">${r.wd}</span></td>
+                <td class="py-3.5 px-5 text-slate-200">${nomesHtml}</td>
+                <td class="py-3.5 px-5 text-slate-300">${r.vestes || "—"}</td>
+              </tr>`;
+          }).join("")
         : `<tr><td colspan="3" class="py-8 text-center text-xs font-mono-tech text-slate-500">// nenhuma data escalada neste mês</td></tr>`;
     }
 
@@ -1108,17 +1185,21 @@
       const grid = document.getElementById("admin-calendar-grid");
 
       let html = "";
-      for (let i = 0; i < firstWd; i++) html += `<div class="h-16 bg-slate-900/40 border border-slate-800/60"></div>`;
+      for (let i = 0; i < firstWd; i++) html += `<div class="h-20 bg-slate-900/40 border border-slate-800/60"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = toIsoDate(y, m, d);
         const item = escalaMap[iso];
         const active = item && (item.ministros || item.vestes);
+        const countNomes = active ? parseEscalaMinistros(item.ministros).length : 0;
         html += `
-          <button onclick="openEscalaModal('${iso}', ${d})" class="h-16 p-2 flex flex-col justify-between text-left border ${
+          <button onclick="openEscalaModal('${iso}', ${d})" class="h-20 p-2 flex flex-col justify-between text-left border ${
             active ? "bg-sky-950/60 border-sky-400" : "bg-slate-950 border-slate-800 hover:border-slate-600"
           }">
-            <span class="text-xs font-mono-tech font-bold text-white">${d}</span>
-            <span class="text-[10px] truncate w-full text-slate-300">${active ? item.ministros : "livre"}</span>
+            <div class="w-full flex items-center justify-between">
+              <span class="text-xs font-mono-tech font-bold text-white">${d}</span>
+              ${countNomes > 1 ? `<span class="text-[10px] font-mono-tech px-1 bg-sky-500/20 text-sky-300">${countNomes}p</span>` : ""}
+            </div>
+            <span class="text-[10px] line-clamp-2 w-full text-slate-300 leading-tight">${active ? item.ministros : "livre"}</span>
           </button>`;
       }
       grid.innerHTML = html;
@@ -1128,47 +1209,133 @@
       if (!isAuthenticated()) return;
       selectedEscalaIso = iso;
       const item = escalaMap[iso] || {};
-      document.getElementById("escala-modal-title").textContent = `Dia ${day}`;
-      document.getElementById("inp-escala-ministros").value = item.ministros || "";
+      currentEscalaMinistros = parseEscalaMinistros(item.ministros);
+
+      document.getElementById("escala-modal-title").textContent = `Dia ${day} (${iso.split("-").reverse().join("/")})`;
+      document.getElementById("inp-escala-novo-ministro").value = "";
       document.getElementById("inp-escala-vestes").value = item.vestes || "";
+      renderEscalaChips();
+      renderEscalaQuickNames();
       showEl("modal-escala-day", true, "flex");
+    }
+
+    function renderEscalaChips() {
+      const box = document.getElementById("escala-ministros-chips");
+      box.innerHTML = currentEscalaMinistros.length
+        ? currentEscalaMinistros.map((nome, idx) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-500/15 border border-sky-400/60 text-xs text-white">
+              ${nome}
+              <button type="button" onclick="removeEscalaMinistroChip(${idx})" class="text-sky-300 hover:text-red-300 font-mono-tech text-[11px]">✕</button>
+            </span>`).join("")
+        : `<span class="text-[11px] font-mono-tech text-slate-500">Nenhum ministro adicionado ainda.</span>`;
+    }
+
+    function renderEscalaQuickNames() {
+      const box = document.getElementById("escala-quick-names");
+      const allNames = new Set();
+      Object.values(escalaMap).forEach(row => {
+        parseEscalaMinistros(row.ministros).forEach(n => allNames.add(n));
+      });
+      const suggestions = Array.from(allNames).filter(n => !currentEscalaMinistros.includes(n)).slice(0, 10);
+      box.innerHTML = suggestions.length
+        ? suggestions.map(n => `
+            <button type="button" onclick="quickAddEscalaName('${n.replace(/'/g, "\\'")}')" class="px-2 py-0.5 bg-slate-900 border border-slate-700 hover:border-sky-400 text-[11px] text-slate-300">
+              + ${n}
+            </button>`).join("")
+        : "";
+    }
+
+    function quickAddEscalaName(nome) {
+      if (!currentEscalaMinistros.includes(nome)) {
+        currentEscalaMinistros.push(nome);
+        renderEscalaChips();
+        renderEscalaQuickNames();
+      }
+    }
+
+    function addEscalaMinistroChip() {
+      const inp = document.getElementById("inp-escala-novo-ministro");
+      const typed = inp.value.trim();
+      if (!typed) return;
+      parseEscalaMinistros(typed).forEach(nome => {
+        if (!currentEscalaMinistros.includes(nome)) currentEscalaMinistros.push(nome);
+      });
+      inp.value = "";
+      renderEscalaChips();
+      renderEscalaQuickNames();
+      inp.focus();
+    }
+
+    function removeEscalaMinistroChip(idx) {
+      currentEscalaMinistros.splice(idx, 1);
+      renderEscalaChips();
+      renderEscalaQuickNames();
+    }
+
+    function handleEscalaMinistroKey(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addEscalaMinistroChip();
+      }
     }
 
     function closeEscalaModal() {
       showEl("modal-escala-day", false);
       selectedEscalaIso = null;
+      currentEscalaMinistros = [];
     }
 
     async function saveEscalaDay(e) {
       e.preventDefault();
       if (!isAuthenticated() || !selectedEscalaIso) return;
-      const ministros = document.getElementById("inp-escala-ministros").value.trim();
+
+      // Se o usuário digitou um nome no campo e clicou direto em Guardar Escala sem clicar em + Add
+      const pendingText = document.getElementById("inp-escala-novo-ministro").value.trim();
+      if (pendingText) {
+        parseEscalaMinistros(pendingText).forEach(nome => {
+          if (!currentEscalaMinistros.includes(nome)) currentEscalaMinistros.push(nome);
+        });
+      }
+
+      const ministros = currentEscalaMinistros.join(", ");
       const vestes = document.getElementById("inp-escala-vestes").value.trim();
       if (!ministros && !vestes) return deleteEscalaDay();
 
-      await sb.from("igreja_escala").upsert({
-        data_iso: selectedEscalaIso,
-        ministros,
-        vestes,
-        alterado_por: currentMinistro.nome,
-        atualizado_em: new Date().toISOString()
-      });
-      await logMinistroAction(`Editou escala do dia ${selectedEscalaIso}`);
+      const { error } = await sb.from("igreja_escala").upsert(
+        {
+          data_iso: selectedEscalaIso,
+          ministros,
+          vestes,
+          alterado_por: currentMinistro.nome,
+          atualizado_em: new Date().toISOString()
+        },
+        { onConflict: "data_iso" }
+      );
+
+      if (error) {
+        showToast("Erro ao guardar escala: " + error.message);
+        return;
+      }
+
+      await logMinistroAction(`Guardou escala do dia ${selectedEscalaIso}: ${ministros}`);
       closeEscalaModal();
       await refreshAllData(false);
-      showToast("Escala salva.");
+      showToast("Escala guardada com sucesso.");
     }
 
     async function deleteEscalaDay() {
       if (!isAuthenticated() || !selectedEscalaIso) return;
-      await sb.from("igreja_escala").delete().eq("data_iso", selectedEscalaIso);
+      const { error } = await sb.from("igreja_escala").delete().eq("data_iso", selectedEscalaIso);
+      if (error) return showToast("Erro: " + error.message);
       await logMinistroAction(`Removeu escala do dia ${selectedEscalaIso}`);
       closeEscalaModal();
       await refreshAllData(false);
-      showToast("Removido.");
+      showToast("Dia removido da escala.");
     }
 
-    // RIFAS (PÚBLICA + ADMIN)
+    // =========================================================================
+    // RIFAS (PÚBLICA + ADMIN + MÚLTIPLOS NÚMEROS POR PESSOA)
+    // =========================================================================
     function getActiveRifa() {
       if (!rifas.length) return null;
       if (!rifas.some(r => r.id === activeRifaId)) activeRifaId = rifas[0].id;
@@ -1255,7 +1422,7 @@
         if (info) cls = info.pago ? "bg-emerald-700 text-white" : "bg-amber-600 text-white";
         else if (picked) cls = "bg-destaque text-slate-950 ring-2 ring-white";
 
-        html += `<button onclick="handleMinistroNumClick(${i})" class="h-10 font-mono-tech font-bold text-xs border border-slate-800 ${cls}">${label}</button>`;
+        html += `<button onclick="handleMinistroNumClick(${i})" title="${info ? `${info.comprador_nome} (${info.pago ? 'Pago' : 'Não Pago'})` : 'Livre'}" class="h-10 font-mono-tech font-bold text-xs border border-slate-800 ${cls}">${label}</button>`;
       }
       document.getElementById("admin-numbers-grid").innerHTML = html;
       updateMultiBar();
@@ -1356,8 +1523,27 @@
       const info = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === num);
       document.getElementById("m-num-badge").textContent = formatNumLabel(num, rifa.qtd_numeros);
       document.getElementById("m-buyer-input").value = info ? info.comprador_nome : "";
+      document.getElementById("m-extra-nums-input").value = "";
       document.getElementById("m-num-status").textContent = info ? (info.pago ? "Pago" : "Não Pago") : "Livre";
       document.getElementById("m-num-audit").textContent = info?.alterado_por ? `por: ${info.alterado_por}` : "";
+
+      // Mostra outros números que essa mesma pessoa já possui nesta rifa
+      const otherBox = document.getElementById("m-person-other-nums");
+      if (info && info.comprador_nome) {
+        const samePerson = rifaNumeros
+          .filter(n => n.rifa_id === rifa.id && n.comprador_nome.trim().toLowerCase() === info.comprador_nome.trim().toLowerCase())
+          .sort((a, b) => a.numero - b.numero);
+        if (samePerson.length > 1) {
+          const labels = samePerson.map(n => `${formatNumLabel(n.numero, rifa.qtd_numeros)} (${n.pago ? "Pago" : "Pend."})`).join(", ");
+          otherBox.textContent = `Números de ${info.comprador_nome}: ${labels}`;
+          otherBox.style.display = "block";
+        } else {
+          otherBox.style.display = "none";
+        }
+      } else {
+        otherBox.style.display = "none";
+      }
+
       showEl("m-btn-free", Boolean(info), "block");
       showEl("modal-num", true, "flex");
     }
@@ -1372,24 +1558,30 @@
       const nome = document.getElementById("m-buyer-input").value.trim();
       if (!nome) return showToast("Informe o nome do comprador.");
       const rifa = getActiveRifa();
-      const existing = rifaNumeros.find(n => n.rifa_id === rifa.id && n.numero === selectedNum);
+      const extraRaw = document.getElementById("m-extra-nums-input").value.trim();
+      const extraNums = parseNumbersExpression(extraRaw, rifa.qtd_numeros);
+
+      const allTargetNums = Array.from(new Set([selectedNum, ...extraNums])).sort((a, b) => a - b);
       const now = new Date().toISOString();
 
-      if (existing) {
-        await sb.from("rifa_numeros").update({
-          comprador_nome: nome, pago, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
-        }).eq("id", existing.id);
-      } else {
-        await sb.from("rifa_numeros").insert([{
-          rifa_id: rifa.id, numero: selectedNum, comprador_nome: nome, pago,
-          data_reserva: now, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
-        }]);
+      for (const n of allTargetNums) {
+        const existing = rifaNumeros.find(item => item.rifa_id === rifa.id && item.numero === n);
+        if (existing) {
+          await sb.from("rifa_numeros").update({
+            comprador_nome: nome, pago, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
+          }).eq("id", existing.id);
+        } else {
+          await sb.from("rifa_numeros").insert([{
+            rifa_id: rifa.id, numero: n, comprador_nome: nome, pago,
+            data_reserva: now, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
+          }]);
+        }
       }
 
-      await logMinistroAction(`Nº ${selectedNum} (${nome}) -> ${pago ? "PAGO" : "NÃO PAGO"}`);
+      await logMinistroAction(`Nº ${allTargetNums.join(", ")} (${nome}) -> ${pago ? "PAGO" : "NÃO PAGO"}`);
       closeNumModal();
       await refreshAllData(false);
-      showToast("Salvo.");
+      showToast(allTargetNums.length > 1 ? `${allTargetNums.length} números salvos para ${nome}.` : "Salvo.");
     }
 
     async function clearNumber() {
@@ -1402,6 +1594,62 @@
       closeNumModal();
       await refreshAllData(false);
       showToast("Liberado.");
+    }
+
+    // MODAL DEDICADO PARA VÁRIOS NÚMEROS POR PESSOA
+    function openBulkAssignModal() {
+      if (!isAuthenticated()) return;
+      document.getElementById("bulk-buyer-input").value = "";
+      document.getElementById("bulk-nums-input").value = "";
+      document.getElementById("bulk-preview-info").textContent = "";
+      showEl("modal-bulk-assign", true, "flex");
+    }
+
+    function closeBulkAssignModal() {
+      showEl("modal-bulk-assign", false);
+    }
+
+    function updateBulkPreview() {
+      const rifa = getActiveRifa();
+      if (!rifa) return;
+      const nums = parseNumbersExpression(document.getElementById("bulk-nums-input").value, rifa.qtd_numeros);
+      const infoEl = document.getElementById("bulk-preview-info");
+      if (!nums.length) {
+        infoEl.textContent = "";
+        return;
+      }
+      const ocupados = nums.filter(n => rifaNumeros.some(item => item.rifa_id === rifa.id && item.numero === n));
+      infoEl.textContent = `${nums.length} número(s) (${formatBRL(nums.length * rifa.valor_numero)})${ocupados.length ? ` • Atenção: ${ocupados.join(", ")} já possuem dono e serão atualizados` : ""}`;
+    }
+
+    async function submitBulkAssign(pago) {
+      if (!isAuthenticated()) return;
+      const rifa = getActiveRifa();
+      if (!rifa) return;
+      const nome = document.getElementById("bulk-buyer-input").value.trim();
+      const nums = parseNumbersExpression(document.getElementById("bulk-nums-input").value, rifa.qtd_numeros);
+      if (!nome) return showToast("Informe o nome do comprador.");
+      if (!nums.length) return showToast("Digite pelo menos 1 número válido.");
+
+      const now = new Date().toISOString();
+      for (const n of nums) {
+        const existing = rifaNumeros.find(item => item.rifa_id === rifa.id && item.numero === n);
+        if (existing) {
+          await sb.from("rifa_numeros").update({
+            comprador_nome: nome, pago, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
+          }).eq("id", existing.id);
+        } else {
+          await sb.from("rifa_numeros").insert([{
+            rifa_id: rifa.id, numero: n, comprador_nome: nome, pago,
+            data_reserva: now, data_pagamento: pago ? now : null, alterado_por: currentMinistro.nome
+          }]);
+        }
+      }
+
+      await logMinistroAction(`Atribuiu ${nums.length} números (${nums.join(", ")}) para ${nome}`);
+      closeBulkAssignModal();
+      await refreshAllData(false);
+      showToast(`${nums.length} números salvos para ${nome}.`);
     }
 
     function openMultiModal() {
@@ -1436,27 +1684,45 @@
       showToast("Salvo.");
     }
 
+    // FINANCEIRO AGRUPADO POR PESSOA
     function openInadimplentesModal() {
       if (!isAuthenticated()) return;
       const rifa = getActiveRifa();
       if (!rifa) return;
       const nums = rifaNumeros.filter(n => n.rifa_id === rifa.id);
       let arr = 0, pend = 0;
-      const pendentes = [];
+      const groupedPending = {};
+
       nums.forEach(n => {
-        if (n.pago) arr += Number(rifa.valor_numero);
-        else { pend += Number(rifa.valor_numero); pendentes.push(n); }
+        if (n.pago) {
+          arr += Number(rifa.valor_numero);
+        } else {
+          pend += Number(rifa.valor_numero);
+          const key = n.comprador_nome.trim();
+          if (!groupedPending[key]) groupedPending[key] = [];
+          groupedPending[key].push(n);
+        }
       });
+
       document.getElementById("fin-arrecadado").textContent = formatBRL(arr);
       document.getElementById("fin-pendente").textContent = formatBRL(pend);
-      document.getElementById("fin-list").innerHTML = pendentes.length
-        ? pendentes.map(p => `
-            <div class="p-3 bg-slate-900 border border-slate-800 flex justify-between items-center text-xs">
-              <div>
-                <p class="font-mono-tech font-bold text-white">${formatNumLabel(p.numero, rifa.qtd_numeros)} — ${p.comprador_nome}</p>
-              </div>
-              <button onclick="markPaidQuick('${p.id}')" class="px-3 py-1 bg-emerald-600 text-white font-mono-tech">Pagar</button>
-            </div>`).join("")
+
+      const entries = Object.entries(groupedPending);
+      document.getElementById("fin-list").innerHTML = entries.length
+        ? entries.map(([buyer, items]) => {
+            items.sort((a, b) => a.numero - b.numero);
+            const labels = items.map(i => formatNumLabel(i.numero, rifa.qtd_numeros)).join(", ");
+            const totalDevido = formatBRL(items.length * Number(rifa.valor_numero));
+            const ids = items.map(i => i.id).join(",");
+            return `
+              <div class="p-3 bg-slate-900 border border-slate-800 flex justify-between items-center gap-3 text-xs">
+                <div class="min-w-0">
+                  <p class="font-bold text-white truncate">${buyer} <span class="text-amber-300 font-mono-tech">(${totalDevido})</span></p>
+                  <p class="font-mono-tech text-[11px] text-slate-400 mt-0.5">Números: ${labels}</p>
+                </div>
+                <button onclick="markPaidGroup('${ids}')" class="px-3 py-1.5 bg-emerald-600 text-white font-mono-tech shrink-0">Quitar Tudo</button>
+              </div>`;
+          }).join("")
         : `<p class="text-xs font-mono-tech text-slate-500 text-center py-4">// sem pendências</p>`;
       showEl("modal-financeiro", true, "flex");
     }
@@ -1465,14 +1731,17 @@
       showEl("modal-financeiro", false);
     }
 
-    async function markPaidQuick(id) {
+    async function markPaidGroup(idsCsv) {
       if (!isAuthenticated()) return;
-      await sb.from("rifa_numeros").update({ pago: true, data_pagamento: new Date().toISOString(), alterado_por: currentMinistro.nome }).eq("id", id);
+      const ids = idsCsv.split(",").filter(Boolean);
+      const now = new Date().toISOString();
+      await sb.from("rifa_numeros").update({ pago: true, data_pagamento: now, alterado_por: currentMinistro.nome }).in("id", ids);
       await refreshAllData(false);
       openInadimplentesModal();
+      showToast("Pagamento confirmado.");
     }
 
-    // FAÇA PARTE (PÚBLICA + ADMIN)
+    // FAÇA PARTE
     function formatWhatsLink(phone) {
       const digits = phone.replace(/\D/g, "");
       const withCountry = digits.startsWith("55") ? digits : `55${digits}`;
@@ -1547,7 +1816,7 @@
       showToast("Recado atualizado.");
     }
 
-    // LAYOUT & PALETA AUTOMÁTICA DA FOTO DE FUNDO
+    // LAYOUT & PALETA
     async function handleBgUploadAndPalette(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1561,7 +1830,6 @@
       document.getElementById("swatch-accent").style.backgroundColor = accentHex;
       showEl("extracted-palette-preview", true, "flex");
 
-      // Pré-visualiza na hora
       document.body.style.backgroundImage = `url("${dataUrl}")`;
       document.documentElement.style.setProperty("--cor-primaria", primaryHex);
       document.documentElement.style.setProperty("--cor-destaque", accentHex);
